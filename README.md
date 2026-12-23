@@ -2,12 +2,12 @@
 
 Fonts that do their work inside OpenType shaping rules, while the browser lays out text.
 
-**Live demo: https://fonts-that-compute.work-armankhan.workers.dev/**
+**Live demo: https://fonts.arman.wtf/**
 
 - **Writer:** each `~` runs a small neural network and becomes one letter. It learned one 326-character speech by heart.
 - **Digit reader:** a network with 20 hidden neurons names a digit drawn on a 5×7 grid.
 - **Abacus:** adds numbers and sorts digits with substitution rules.
-- **Voice font maker** ([https://fonts-that-compute.work-armankhan.workers.dev/voice/](https://fonts-that-compute.work-armankhan.workers.dev/voice/)): builds a font that underlines the phrases you never want to write. See [VOICE-FONT.md](VOICE-FONT.md).
+- **Voice font maker** ([https://fonts.arman.wtf/voice/](https://fonts.arman.wtf/voice/)): builds a font that underlines the phrases you never want to write. See [VOICE-FONT.md](VOICE-FONT.md).
 
 Tested in Chrome and Firefox on Linux. Safari is untested.
 

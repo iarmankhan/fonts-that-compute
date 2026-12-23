@@ -14,7 +14,7 @@ cat > cloudflare.config.ts <<'CONFIG'
 import { defineConfig } from "cf/config";
 
 export default defineConfig({
-  worker: { name: "fonts-that-compute", compatibilityDate: "2026-10-06", observability: { enabled: true } },
+  worker: { name: "fonts-that-compute", domains: ["fonts.arman.wtf"], workersDev: true, compatibilityDate: "2026-10-06", observability: { enabled: true } },
 });
 CONFIG
 npm install --silent --save-dev cf@1.3 wrangler@4
