@@ -4,3 +4,7 @@ __pycache__/
 /experiments/neural/*.ttf
 /experiments/neural/demo.png
 /ArmanVoice.ttf
+# Kept local for now
+/experiments/neural/writer.py
+/experiments/neural/script.txt
+/experiments/neural/index.html

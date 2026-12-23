@@ -4,12 +4,11 @@ Fonts that do their work inside OpenType shaping rules, while the browser lays o
 
 **Live demo: https://fonts.arman.wtf/**
 
-- **Writer:** each `~` runs a small neural network and becomes one letter. It learned one 326-character speech by heart.
-- **Digit reader:** a network with 20 hidden neurons names a digit drawn on a 5×7 grid.
-- **Abacus:** adds numbers and sorts digits with substitution rules.
+- **Digit reader:** a neural network with 20 hidden neurons names a digit drawn on a 5×7 grid.
+- **Math:** adds, subtracts, multiplies, divides and sorts, using substitution rules.
 - **Voice font maker** ([https://fonts.arman.wtf/voice/](https://fonts.arman.wtf/voice/)): builds a font that underlines the phrases you never want to write. See [VOICE-FONT.md](VOICE-FONT.md).
 
-Tested in Chrome and Firefox on Linux. Safari is untested.
+Timings are in [BENCHMARKS.md](experiments/neural/BENCHMARKS.md).
 
 ## Build the fonts
 
@@ -18,10 +17,10 @@ cd experiments/neural
 pip install fonttools uharfbuzz numpy
 python digits.py
 python abacus.py
-python writer.py script.txt
+python bench.py
 ```
 
-The rule compiler is in `experiments/neural/`: `mlp.py`, `writer.py` and `pack.py`.
+The rule compiler is in `experiments/neural/`: `fontlab.py`, `mlp.py`, `digits.py` and `abacus.py`.
 
 ## Credits
 
