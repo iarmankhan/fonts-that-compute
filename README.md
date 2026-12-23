@@ -2,12 +2,12 @@
 
 Fonts that do their work inside OpenType shaping rules, while the browser lays out text.
 
-**Live demo: https://iarmankhan.github.io/fonts-that-compute/**
+**Live demo: https://fonts-that-compute.work-armankhan.workers.dev/**
 
 - **Writer:** each `~` runs a small neural network and becomes one letter. It learned one 326-character speech by heart.
 - **Digit reader:** a network with 20 hidden neurons names a digit drawn on a 5×7 grid.
 - **Abacus:** adds numbers and sorts digits with substitution rules.
-- **Voice font maker** ([https://iarmankhan.github.io/fonts-that-compute/voice/](https://iarmankhan.github.io/fonts-that-compute/voice/)): builds a font that underlines the phrases you never want to write. See [VOICE-FONT.md](VOICE-FONT.md).
+- **Voice font maker** ([https://fonts-that-compute.work-armankhan.workers.dev/voice/](https://fonts-that-compute.work-armankhan.workers.dev/voice/)): builds a font that underlines the phrases you never want to write. See [VOICE-FONT.md](VOICE-FONT.md).
 
 Tested in Chrome and Firefox on Linux. Safari is untested.
 
@@ -26,3 +26,7 @@ The rule compiler is in `experiments/neural/`: `mlp.py`, `writer.py` and `pack.p
 ## Credits
 
 Inspired by [Slop Sans](https://github.com/context-dot-dev/slopsans) and [Geist Mono Highlight](https://geist-mono-highlight.vercel.app). Letter outlines are [Inter](https://github.com/rsms/inter), under the SIL Open Font License (`web/fonts/Inter-OFL.txt`).
+
+## Deploy
+
+`./deploy.sh` publishes the site to Cloudflare.
