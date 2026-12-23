@@ -9,20 +9,33 @@ const REGARDS = ["Warm", "Toasty", "Sizzling", "Boiling", "Molten"];
 // A whole word, the way the font sees one: no letter or digit on either side.
 const whole = (words) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${words})(?![\\p{L}\\p{N}])`, "iu");
 
-// clue: shown while locked. tip: what bribe() buys. note: shown once found. toss: what flies out instead of the typed word.
+// clue: shown with the picture while locked. tip: what bribe() gives. toss: what flies out instead of the typed word.
+// art: the picture, drawn on a 48 by 48 grid.
 const SECRETS = [
-  { id: "tiny", match: whole("tiny|smol|teeny|whisper"), clue: "Some words only ever mutter.", tip: "Four letters. Rhymes with shiny.", note: "Speaks up for nobody." },
-  { id: "huge", match: whole("huge|chonky?|absolute unit"), clue: "Say something that needs its own postcode.", tip: "Say hug, then keep going.", note: "Takes up two seats on the bus." },
-  { id: "flip", match: whole("australia|upside down|flip"), clue: "Write to somewhere it is already tomorrow.", tip: "Kangaroos. That is all.", note: "All the blood is rushing to its dots." },
-  { id: "mirror", match: whole("backwards|mirror|reverse uno"), clue: "Play the card that ends friendships.", tip: "Read this from right to left.", note: "Closer than it appears." },
-  { id: "wave", match: whole("wave|wavy|wobble|wiggly|(?<!boil the )ocean"), clue: "Go to the beach, or carry a very full soup.", tip: "Surfers sit around waiting for one.", note: "Please hold the handrail." },
-  { id: "rainbow", match: whole("rainbow|party|disco|yay|arman"), clue: "Somebody has to announce the cake.", tip: "It turns up after rain, or after work on Friday.", note: "The whole stationery cupboard at once." },
-  { id: "heart", match: /<3/, clue: "Two keys, one hug.", tip: "Less than, then a number.", note: "Less than three, more than enough." },
-  { id: "sans", match: /comic sans/i, clue: "Name the relative nobody invites.", tip: "It is the font you were thinking of all along.", note: "HR has been informed.", few: true },
-  { id: "fine", match: /this is fine/i, clue: "A dog, a hat, a coffee, some flames.", tip: "Say what the dog said.", note: "Somebody finally said it.", few: true },
-  { id: "code", match: whole(CODE), clue: "Thirty spare lives since 1986. Arrow keys work. So does spelling it out.", tip: "Up, up, down, down. You know the rest.", note: "Do it again to put the paper back.", toss: "party" },
-  { id: "banana", clue: "The fruit in the headline bruises easily.", tip: "Keep poking the headline.", note: "Bruised beyond repair." },
-  { id: "regards", clue: "The goodbye at the bottom could be warmer.", tip: "Keep poking the goodbye.", note: "Handle this email with oven gloves." },
+  { id: "tiny", match: whole("tiny|smol|teeny|whisper"), clue: "A word for something very small.", tip: "Four letters, rhymes with shiny.",
+    art: `<circle cx="24" cy="24" r="1.6" fill="currentColor" stroke="none"/>` },
+  { id: "huge", match: whole("huge|chonky?|absolute unit"), clue: "A word for something very big.", tip: "Starts like hug.",
+    art: `<circle cx="24" cy="24" r="22" fill="currentColor" stroke="none"/>` },
+  { id: "flip", match: whole("australia|upside down|flip"), clue: "A country on the other side of the world.", tip: "Kangaroos live there.",
+    art: `<circle cx="24" cy="24" r="20"/><path d="M4 24h40M24 4c-11 11-11 29 0 40M24 4c11 11 11 29 0 40"/><circle cx="35" cy="34" r="6" fill="currentColor"/>` },
+  { id: "mirror", match: whole("backwards|mirror|reverse uno"), clue: "An UNO card.", tip: "It changes who goes next.",
+    art: `<rect x="10" y="3" width="28" height="42" rx="5"/><path d="M17 27V17h12m-5-5 5 5-5 5M31 21v10H19m5-5-5 5 5 5"/>` },
+  { id: "wave", match: whole("wave|wavy|wobble|wiggly|(?<!boil the )ocean"), clue: "Something the sea does.", tip: "Surfers wait for one.",
+    art: `<path d="M2 16q5.5-9 11 0t11 0 11 0 11 0M2 27q5.5-9 11 0t11 0 11 0 11 0M2 38q5.5-9 11 0t11 0 11 0 11 0"/>` },
+  { id: "rainbow", match: whole("rainbow|party|disco|yay|arman"), clue: "It comes out after the rain.", tip: "Seven letters, starts with rain.",
+    art: `<path d="M3 36a21 21 0 0 1 42 0M10 36a14 14 0 0 1 28 0M17 36a7 7 0 0 1 14 0"/>` },
+  { id: "heart", match: /<3/, clue: "Two keys that make a heart.", tip: "Less than, then a number.",
+    art: `<path d="M24 42C10 31 4 24 4 16a10 10 0 0 1 20-2 10 10 0 0 1 20 2c0 8-6 15-20 26Z"/>` },
+  { id: "sans", match: /comic sans/i, clue: "The font this one gets compared to.", tip: "Two words. The first is Comic.", few: true,
+    art: `<circle cx="24" cy="24" r="21"/><path d="M9 39 39 9"/><path d="M13 32l6-17 6 17m-10-5h8M36 23v9m0-4.500a4.500 4.500 0 1 0-9 0 4.500 4.500 0 0 0 9 0"/>` },
+  { id: "fine", match: /this is fine/i, clue: "What the dog says in the burning room.", tip: "Three words, ends with fine.", few: true,
+    art: `<path d="M24 4c2 9 13 14 13 26a13 13 0 0 1-26 0c0-6 3-9 5-13 2 3 3 5 5 6 2-6 1-12 3-19ZM24 43c-4 0-6-3-6-6 0-4 4-6 6-10 2 4 6 6 6 10 0 3-2 6-6 6Z"/>` },
+  { id: "code", match: whole(CODE), clue: "An old video game cheat code. Press it on your keyboard.", tip: "Up, up, down, down.", toss: "party",
+    art: `<path d="M17 4h14v13h13v14H31v13H17V31H4V17h13ZM24 9v4m0 22v4M9 24h4m22 0h4"/>` },
+  { id: "banana", clue: "Click it. It's at the top of the page.", tip: "Click the banana seven times.",
+    art: `<path d="M34 4l5 1c0 5 3 9 3 16 0 13-12 23-25 23-7 0-12-2-12-5s4-3 9-4c12-3 20-12 20-31ZM12 38c14-1 25-9 27-22"/>` },
+  { id: "regards", clue: "Click it. It's at the bottom of the page.", tip: "Click Warm regards a few times.",
+    art: `<path d="M19 29V9a5 5 0 0 1 10 0v20a9 9 0 1 1-10 0ZM35 9h6m-6 7h6m-6 7h6"/><circle cx="24" cy="36" r="4" fill="currentColor"/><path d="M24 36V18"/>` },
 ];
 const secretById = new Map(SECRETS.map((secret) => [secret.id, secret]));
 
@@ -46,43 +59,63 @@ function save() {
 }
 const complete = () => found.size === SECRETS.length;
 
-/* The list and the counter */
+/* The pictures and the counter */
 
+const REST = "12 secrets. Each picture is a clue.";
 const list = $("list");
 const reset = $("reset");
-const cards = new Map(SECRETS.map((secret) => {
-  const card = document.createElement("li");
-  const word = document.createElement("p");
-  const note = document.createElement("p");
-  word.className = "secret";
-  note.className = "small";
-  card.append(word, note);
-  list.append(card);
-  return [secret.id, { card, word, note }];
+const clueLine = $("clue");
+const tiles = new Map(SECRETS.map(({ id, clue }) => {
+  const item = document.createElement("li");
+  const tile = document.createElement("button");
+  tile.type = "button";
+  const say = () => { clueLine.textContent = clue; };
+  tile.addEventListener("pointerenter", say);
+  tile.addEventListener("focus", say);
+  tile.addEventListener("click", say);
+  item.append(tile);
+  list.append(item);
+  return [id, tile];
 }));
+list.addEventListener("pointerleave", () => { clueLine.textContent = REST; });
 
 function render() {
-  for (const { id, clue, note } of SECRETS) {
-    const card = cards.get(id);
+  for (const { id, clue, art, few } of SECRETS) {
+    const tile = tiles.get(id);
     const word = found.get(id);
-    card.card.classList.toggle("found", word !== undefined);
-    card.word.classList.toggle("long", word === CODE);
-    card.word.textContent = word ?? "Locked";
-    card.note.textContent = word === undefined ? clue : note;
+    tile.classList.toggle("found", word !== undefined);
+    if (word === undefined) {
+      tile.innerHTML = `<svg viewBox="0 0 48 48" aria-hidden="true">${art}</svg>`;
+      tile.setAttribute("aria-label", `Locked. ${clue}`);
+      delete tile.dataset.bg;
+      continue;
+    }
+    tile.setAttribute("aria-label", `Found: ${word}`);
+    tile.dataset.bg = lastFunny(word)?.color ?? 0;
+    if (few || id === "code") { // too long to read at this size, so the picture stays
+      tile.innerHTML = `<svg viewBox="0 0 48 48" aria-hidden="true">${art}</svg>`;
+      continue;
+    }
+    const label = document.createElement("span");
+    label.textContent = word;
+    tile.replaceChildren(label);
+    fitLabel(label, tile, 0.84, 0.42);
   }
-  $("count").textContent = `${found.size}/${SECRETS.length}`;
+  const tally = $("tally");
+  tally.hidden = found.size === 0;
+  tally.textContent = complete() ? "Certificate" : `${found.size}/${SECRETS.length}`;
+  tally.setAttribute("aria-label", complete() ? "All secrets found. See your certificate" : `${found.size} of ${SECRETS.length} secrets found`);
+  tally.href = complete() ? "#award" : "#secrets";
   reset.hidden = found.size === 0;
-  reset.textContent = "Forget everything";
+  reset.textContent = "Reset";
   $("award").hidden = !complete();
   if (complete()) drawAward();
 }
+addEventListener("resize", render);
 
 /* Celebrating */
 
 const sky = $("sky");
-const toast = $("toast");
-let toastTimer = 0;
-$("toast-link").addEventListener("click", () => toast.classList.remove("on"));
 
 // Words fly out of a point and drop. With reduced motion they fade in and out where they are.
 function fling(text, x, y, count, from = "burst") {
@@ -117,18 +150,6 @@ function fling(text, x, y, count, from = "burst") {
   }
 }
 
-function announce(word, message) {
-  $("toast-word").textContent = word;
-  $("toast-word").classList.toggle("long", word === CODE);
-  $("toast-note").textContent = message;
-  $("toast-link").hidden = !complete();
-  // Stays in sight when a phone keyboard has pushed the page up.
-  toast.style.top = `${visualViewport?.offsetTop ?? 0}px`;
-  toast.classList.add("on");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("on"), complete() ? 9000 : 3000);
-}
-
 function discover(id, word, x, y) {
   if (found.has(id)) return;
   found.set(id, word);
@@ -136,54 +157,28 @@ function discover(id, word, x, y) {
   render();
   const { toss = word, few } = secretById.get(id);
   fling(toss, x, y, few ? 4 : 10);
-  $("tally").animate(calm.matches ? [] : [{ transform: "scale(1.25, .8)" }, { transform: "scale(.94, 1.1)" }, { transform: "none" }], 420);
-  if (!complete()) {
-    announce(word, `Secret ${found.size} of ${SECRETS.length}`);
-    return;
-  }
-  announce(word, `All ${SECRETS.length} found.`);
+  $("tally").animate(calm.matches ? [] : [{ transform: "scale(1.5, .7)" }, { transform: "scale(.9, 1.2)" }, { transform: "none" }], 420);
+  sound(complete() ? "finale" : "secret", { delay: 90 }); // just after the word itself pops
+  if (!complete()) return;
   for (const [other, text] of found) if (!secretById.get(other).few) fling(secretById.get(other).toss ?? text, innerWidth / 2, innerHeight / 2, 4, "rain");
 }
 
 /* Noticing typed words */
 
-// Where the match sits on screen, measured on an invisible copy of the pad.
-function spot(field, match) {
-  const box = field.getBoundingClientRect();
-  if (field !== pad) return [box.left + 40, box.top + box.height / 2];
-  const copy = document.createElement("div");
-  const mark = document.createElement("span");
-  copy.className = "pad ghost";
-  copy.style.width = `${box.width}px`;
-  mark.textContent = match[0];
-  copy.append(field.value.slice(0, match.index), mark, field.value.slice(match.index + match[0].length));
-  document.body.append(copy);
-  const outer = copy.getBoundingClientRect();
-  const inner = mark.getBoundingClientRect();
-  copy.remove();
-  const y = box.top + inner.top - outer.top + inner.height / 2;
-  return [box.left + inner.left - outer.left + inner.width / 2, Math.min(Math.max(y, 80), innerHeight - 80)];
-}
-
-function watch(field) {
-  const scan = () => new Map(SECRETS.flatMap(({ id, match }) => {
-    const hit = match?.exec(field.value);
-    return hit ? [[id, hit]] : [];
-  }));
-  let present = scan();
-  field.addEventListener("input", () => {
-    const before = present;
-    present = scan();
-    for (const [id, match] of present) {
-      if (before.has(id)) continue;
-      if (id === "code") cheat();
-      if (!found.has(id)) discover(id, match[0].toLowerCase(), ...spot(field, match));
-      if (field === find) $("verdict").textContent = "That one is strictly off the books.";
-    }
-  });
-}
-watch(pad);
-watch(find);
+const scan = () => new Map(SECRETS.flatMap(({ id, match }) => {
+  const hit = match?.exec(pad.value);
+  return hit ? [[id, hit]] : [];
+}));
+let present = new Map();
+pad.addEventListener("input", () => {
+  const before = present;
+  present = scan();
+  for (const [id, match] of present) {
+    if (before.has(id)) continue;
+    if (id === "code") cheat();
+    if (!found.has(id)) discover(id, match[0].toLowerCase(), ...spot(match.index, match.index + match[0].length));
+  }
+});
 
 /* Secrets on the page itself */
 
@@ -206,6 +201,7 @@ const middle = (element) => {
 let peeled = 0;
 $("peel").addEventListener("click", ({ currentTarget }) => {
   peeled++;
+  sound("pop");
   fling("banana", ...middle(currentTarget), 1);
   if (peeled === PEELS) discover("banana", "banana", ...middle(currentTarget));
 });
@@ -213,8 +209,9 @@ $("peel").addEventListener("click", ({ currentTarget }) => {
 let heat = 0;
 $("regards").addEventListener("click", ({ currentTarget }) => {
   heat = (heat + 1) % REGARDS.length;
+  sound("pop", { rate: 1 + heat * 0.1 });
   currentTarget.textContent = `${REGARDS[heat]} regards,`;
-  currentTarget.style.fontSize = `${1 + heat * 0.2}em`;
+  currentTarget.style.fontSize = `${1 + heat * 0.35}em`;
   if (heat === REGARDS.length - 1) discover("regards", "sizzling", ...middle(currentTarget));
 });
 
@@ -224,7 +221,7 @@ let sure = false;
 reset.addEventListener("click", () => {
   if (!sure) {
     sure = true;
-    reset.textContent = `Really forget all ${found.size}?`;
+    reset.textContent = `Reset all ${found.size}?`;
     return;
   }
   sure = false;
@@ -233,11 +230,11 @@ reset.addEventListener("click", () => {
   save();
   render();
   document.documentElement.classList.remove("cheat");
-  $("tally").focus({ preventScroll: true });
+  clueLine.textContent = REST;
 });
 reset.addEventListener("blur", () => {
   sure = false;
-  reset.textContent = "Forget everything";
+  reset.textContent = "Reset";
 });
 addEventListener("storage", (event) => {
   if (event.key !== SAVED) return;
@@ -254,40 +251,33 @@ function drawAward() {
   const ink = award.getContext("2d");
   const { width, height } = award;
   const middleX = width / 2;
-  const name = awardee.value.trim() || "A Very Serious Person";
+  const name = awardee.value.trim() || "You";
   const line = (text, y, size, color = "#17161d") => {
     ink.fillStyle = color;
     ink.font = `${size}px "Comic Words"`;
     const wide = ink.measureText(text).width;
-    if (wide > width - 280) ink.font = `${(size * (width - 280)) / wide}px "Comic Words"`;
+    if (wide > width - 200) ink.font = `${(size * (width - 200)) / wide}px "Comic Words"`;
     ink.fillText(text, middleX, y);
   };
-  ink.fillStyle = "#ffffff";
+  ink.fillStyle = "#ffe23d";
   ink.fillRect(0, 0, width, height);
-  ink.strokeStyle = "#17161d";
-  ink.lineWidth = 5;
-  ink.strokeRect(12, 12, width - 24, height - 24);
-  ink.lineWidth = 2;
-  ink.strokeRect(28, 28, width - 56, height - 56);
   ink.textAlign = "center";
   ink.textRendering = "optimizeLegibility"; // otherwise Chrome shapes word by word and phrases stay plain
-  line("Certificate of Tomfoolery", 270, 112);
-  line("This is to certify that", 400, 40, "#5d5b69");
-  line(name, 550, 124);
-  ink.fillStyle = "#d5dfef";
-  ink.fillRect(240, 598, width - 480, 3);
-  line(`found all ${SECRETS.length} secrets in Comic Words and is excused`, 690, 40, "#5d5b69");
-  line("from serious correspondence until further notice.", 750, 40, "#5d5b69");
-  line("Warm regards,", 900, 52);
-  line(`Comic Words, ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`, 970, 36, "#5d5b69");
-  award.setAttribute("aria-label", `Certificate of Tomfoolery, awarded to ${name}`);
+  line("Comic Words", 130, 44);
+  line(name, 560, 300);
+  line(`found all ${SECRETS.length} secrets, yay`, 760, 84);
+  line(new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), 1010, 44);
+  award.setAttribute("aria-label", `Comic Words certificate for ${name}`);
 }
-awardee.addEventListener("input", drawAward);
+awardee.addEventListener("input", () => {
+  drawAward();
+  sound(awardee.value.endsWith(" ") ? "space" : "key");
+});
 $("frame").addEventListener("click", () => {
   award.toBlob((image) => {
     const link = document.createElement("a");
     link.href = URL.createObjectURL(image);
-    link.download = "certificate-of-tomfoolery.png";
+    link.download = "comic-words-certificate.png";
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 10000);
   });
@@ -297,15 +287,11 @@ $("frame").addEventListener("click", () => {
 
 window.bribe = () => {
   const locked = SECRETS.filter(({ id }) => !found.has(id));
-  if (!locked.length) return "Bribe declined. You already have the certificate.";
+  if (!locked.length) return "You already found them all.";
   const { tip } = pick(locked);
-  return `The goose takes your money and whispers: "${tip}"`;
+  return `Hint: ${tip}`;
 };
-console.log(
-  "%cPer my last console message%c\nThe secrets are not in here. The goose who guards them is, and it can be bought.\nTry bribe()",
-  "font: 28px 'Comic Relief', 'Comic Sans MS', cursive; color: #e5484d",
-  "font: 14px system-ui, sans-serif",
-);
+console.log("Looking for the secrets? Type bribe() for a hint.");
 
 render();
 document.fonts.ready.then(render);

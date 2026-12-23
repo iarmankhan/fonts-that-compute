@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Comic Words, a sensible font until you type banana</title>
-<meta name="description" content="A free font that looks like Inter until you type something funny. Then the word turns into Comic Relief, in colour, right as you type it.">
+<title>Comic Words, a normal font until you type banana</title>
+<meta name="description" content="A free font that looks like Inter. Funny words show up in a comic typeface, in color, as you type them.">
 <link rel="canonical" href="https://fonts.arman.wtf/comic/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Comic Words, a sensible font until you type banana">
-<meta property="og:description" content="Type normally and it looks like Inter. Type something funny and the word turns comic.">
+<meta property="og:title" content="Comic Words, a normal font until you type banana">
+<meta property="og:description" content="A normal font, except funny words show up in comic lettering.">
 <meta property="og:url" content="https://fonts.arman.wtf/comic/">
-<meta property="og:image" content="https://fonts.arman.wtf/comic/og.png">
+<meta property="og:image" content="https://fonts.arman.wtf/comic/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A plain sentence in which per my last email, goose, stakeholder and bruh have turned into colourful comic lettering, and the letters in sooooooo grow.">
+<meta property="og:image:alt" content="The word Monday in plain black type on white, above the word banana in pink comic lettering on yellow.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Comic Words, a sensible font until you type banana">
-<meta name="twitter:description" content="Type normally and it looks like Inter. Type something funny and the word turns comic.">
-<meta name="twitter:image" content="https://fonts.arman.wtf/comic/og.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="twitter:title" content="Comic Words, a normal font until you type banana">
+<meta name="twitter:description" content="A normal font, except funny words show up in comic lettering.">
+<meta name="twitter:image" content="https://fonts.arman.wtf/comic/og.png?v=3">
+<meta name="theme-color" content="#ffe23d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="ComicWords.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -26,106 +26,72 @@
 </head>
 <body>
 
-<header class="bar">
-  <a class="name" href="#top">Comic Words</a>
-  <div class="links">
-    <a class="tally js-only" id="tally" href="#secrets">Secrets <span id="count">0/12</span></a>
-    <a class="get" href="ComicWords.ttf" download>Download</a>
+<main>
+
+<section class="hero" id="top" data-bg="5">
+  <div class="paints" aria-hidden="true"></div>
+  <header class="bar">
+    <a class="name" href="#top">Comic Words</a>
+    <a class="tally js-only" id="tally" href="#secrets" role="status" hidden></a>
+    <button class="plain js-only" id="sound" type="button" role="switch" aria-checked="true">Sound <span aria-hidden="true">on</span></button>
+    <a class="get" href="#download">Download</a>
+  </header>
+  <div class="stage" id="stage">
+    <textarea class="pad" id="pad" aria-label="Type anything" placeholder="Type here" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" data-gramm="false" rows="1">banana</textarea>
+    <div class="ghost" id="ghost" aria-hidden="true"></div>
+    <i class="caret" id="caret" aria-hidden="true" hidden></i>
   </div>
-</header>
-
-<main id="top">
-
-<section class="play">
-  <div class="intro">
-    <h1>A sensible font, right up until you type <span class="fruit"><button class="plain" id="peel" type="button">banana</button>.</span></h1>
-    <p>Normal words are Inter. Funny ones turn into Comic Relief the moment you finish typing them. It all happens inside the font file.</p>
-  </div>
-
-  <textarea class="pad" id="pad" aria-label="Type anything" placeholder="Type something sensible. Then type noodle." spellcheck="false" autocomplete="off" autocapitalize="sentences" autocorrect="off" data-gramm="false" rows="6">Per my last email, the goose is now a key stakeholder. It tried to yeet a burrito at the quarterly review. Sooooo much honking.
-Circle back by noon, bruh, and bring a noodle.</textarea>
-
-  <div class="dock js-only" role="group" aria-label="Things to type">
-    <button class="btn solid" id="surprise" type="button">Surprise me</button>
-    <button class="btn" type="button" data-sample="email">Corporate email</button>
-    <button class="btn" type="button" data-sample="chat">Group chat</button>
-    <button class="btn" type="button" data-sample="story">Bedtime story</button>
-    <button class="btn" id="clear" type="button">Clear</button>
-  </div>
-</section>
-
-<section class="stretch">
-  <div class="split">
-    <h2>Lean on a letter and it gets louder.</h2>
-    <div class="aside">
-      <p>Drag out a sooooo or a shhhhh and the extra letters come out bigger and bigger.</p>
-      <button class="btn solid js-only" id="hold" type="button">Hold this down</button>
+  <div class="foot">
+    <h1>A normal font until you type <span class="fruit"><button class="plain" id="peel" type="button">banana</button>.</span></h1>
+    <div class="keys js-only">
+      <button class="plain" id="replay" type="button" aria-label="Replay the demo" hidden>Replay</button>
+      <button class="plain" id="clear" type="button">Try it</button>
     </div>
   </div>
-  <p class="loud" id="loud" aria-hidden="true">nooooooo</p>
 </section>
 
-<section class="words js-only" id="words">
-  <div class="split">
-    <h2>3,443 words and phrases it can’t take seriously.</h2>
-    <div class="aside">
-      <label for="find">Look one up</label>
-      <input class="find" id="find" type="text" placeholder="walrus" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" enterkeyhint="search">
-    </div>
-  </div>
-  <p class="verdict" id="verdict" role="status"></p>
-  <div class="wall" id="wall"></div>
+<section class="stretch" id="stretch" aria-label="Repeated letters grow">
+  <p id="loud" aria-hidden="true">nooooooo</p>
 </section>
+
+<section class="wall js-only" id="wall" aria-label="Some of the words that change"></section>
 
 <section class="secrets js-only" id="secrets">
-  <div class="split">
-    <h2>And 12 secrets it keeps to itself.</h2>
-    <div class="aside">
-      <p>Most of them are typed. Two are hiding on this page. Find all 12 and something official happens.</p>
-    </div>
+  <ol id="list"></ol>
+  <div class="under">
+    <h2 id="clue" aria-live="polite">12 secrets. Each picture is a clue.</h2>
+    <button class="plain" id="reset" type="button" hidden>Reset</button>
   </div>
-  <ol class="list" id="list"></ol>
   <div class="award" id="award" hidden>
     <canvas id="paper" width="1600" height="1100" role="img"></canvas>
     <div>
-      <label for="awardee">Make it out to</label>
-      <input class="find" id="awardee" type="text" maxlength="40" placeholder="A Very Serious Person" spellcheck="false" autocomplete="off" autocorrect="off">
-      <button class="btn solid" id="frame" type="button">Save the certificate</button>
+      <label for="awardee">Name on the certificate</label>
+      <input id="awardee" type="text" maxlength="40" placeholder="Your name" spellcheck="false" autocomplete="off" autocorrect="off">
+      <button class="plain save" id="frame" type="button">Save certificate</button>
     </div>
   </div>
-  <button class="btn quiet" id="reset" type="button" hidden>Forget everything</button>
 </section>
 
 <section class="take" id="download">
-  <h2>Go on, yoink it.</h2>
-  <div class="take-body">
-    <div>
-      <a class="btn solid big" href="ComicWords.ttf" download>Download ComicWords.ttf</a>
-      <p class="small">Free, 700 KB. For a website, take <a href="ComicWords.woff2" download>ComicWords.woff2</a>.</p>
-    </div>
-    <ol>
-      <li>Open the file and press Install.</li>
-      <li>Pick Comic Words in any app’s font menu.</li>
-      <li>Type something sensible. Then type noodle.</li>
-    </ol>
+  <a class="giant" id="giant" href="ComicWords.ttf" download aria-label="Download ComicWords.ttf">Download</a>
+  <div class="facts">
+    <p>Free. Open the file, press Install, then pick Comic Words in any app.</p>
+    <p><a href="ComicWords.ttf" download>TTF</a>, 700 KB<br><a href="ComicWords.woff2" download>WOFF2</a> for websites, 170 KB</p>
+    <p>In Word, turn on Use Contextual Alternates under Font, Advanced.</p>
+    <p>More fonts at <a href="https://fonts.arman.wtf/">fonts.arman.wtf</a></p>
   </div>
-  <p class="small tip">Using Word? Tick Use Contextual Alternates under Font, then Advanced.</p>
+  <footer>
+    <button class="plain" id="regards" type="button">Warm regards,</button>
+    <p>Made from Inter, copyright 2020 The Inter Project Authors (<a href="Inter-OFL.txt">licence</a>), and Comic Relief, copyright 2013 The Comic Relief Project Authors (<a href="ComicRelief-OFL.txt">licence</a>). Comic Words is a modified version of both, under the same SIL Open Font License 1.1.</p>
+  </footer>
 </section>
 
 </main>
 
-<footer>
-  <p class="signoff"><button class="plain" id="regards" type="button">Warm regards,</button><br>Comic Words</p>
-  <div>
-    <p>The normal letters are Inter, copyright 2020 The Inter Project Authors (<a href="Inter-OFL.txt">licence</a>). The funny ones are Comic Relief, copyright 2013 The Comic Relief Project Authors (<a href="ComicRelief-OFL.txt">licence</a>). Comic Words is a modified version of both, under the same SIL Open Font License 1.1.</p>
-    <p>There are more odd fonts next door: <a href="https://fonts.arman.wtf/">a neural network and a calculator, inside fonts</a>.</p>
-  </div>
-</footer>
-
 <div class="sky" id="sky" aria-hidden="true"></div>
-<div class="toast" id="toast" role="status"><p><span class="secret" id="toast-word"></span><span id="toast-note"></span><a id="toast-link" href="#award" hidden>See your certificate</a></p></div>
 
 <script src="app.js"></script>
+<script src="sound.js"></script>
 <script src="secrets.js"></script>
 </body>
 </html>
