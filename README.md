@@ -30,3 +30,7 @@ Inspired by [Slop Sans](https://github.com/context-dot-dev/slopsans) and [Geist 
 ## Deploy
 
 `./deploy.sh` publishes the site to Cloudflare.
+
+## License
+
+The code is under the [MIT License](LICENSE). The fonts built from Inter are not: they stay under the SIL Open Font License (`web/fonts/Inter-OFL.txt`).
