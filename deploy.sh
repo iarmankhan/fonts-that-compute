@@ -1,5 +1,5 @@
 #!/bin/sh
-# Publish the demo at / and the voice font maker at /voice/ to Cloudflare. Needs a signed-in Cloudflare CLI (`cf`).
+# Publish the demo at /, the voice font maker at /voice/ and Comic Words at /comic/ to Cloudflare. Needs a signed-in Cloudflare CLI (`cf`).
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 out=$(mktemp -d)
@@ -9,6 +9,7 @@ cp -r "$here/demo/." public/
 rm public/README.md
 cp -r "$here/web" "$here/engine" "$here/presets" "$here/index.html" public/voice/
 rm public/voice/engine/check.py
+cp -r "$here/comic/site" public/comic
 printf '{"name":"fonts-that-compute","private":true}\n' > package.json
 cat > cloudflare.config.ts <<'CONFIG'
 import { defineConfig } from "cf/config";

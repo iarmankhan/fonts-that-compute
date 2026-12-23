@@ -1,0 +1,77 @@
+# Words the Comic font reacts to.
+# [silly] and [slang] entries get plural and verb forms added by the build unless they start with "=".
+
+[silly]
+banana noodle pickle goblin bamboozle shenanigan shenanigans =shenanigans kerfuffle malarkey nincompoop doofus dingus bozo goofball goober knucklehead numpty muppet wally
+pudding waffle pancake nugget sausage meatball dumpling burrito taco nacho muffin crumpet biscuit cupcake donut doughnut pretzel bagel croissant baguette
+marshmallow jellybean lollipop popsicle sprinkle custard gravy mayonnaise ketchup mustard guacamole salsa hummus falafel kebab spaghetti macaroni ravioli lasagna gnocchi
+potato tomato turnip radish parsnip cabbage broccoli cauliflower zucchini eggplant pumpkin avocado coconut pineapple mango papaya kumquat melon watermelon cantaloupe
+rhubarb gooseberry raspberry blueberry strawberry cheddar mozzarella parmesan brie yogurt smoothie milkshake slushie soda fizz bubble gumball toffee fudge
+duck duckling goose gosling chicken rooster turkey penguin puffin pelican flamingo ostrich emu parrot budgie pigeon seagull toucan kiwi dodo
+llama alpaca camel walrus seal otter beaver badger weasel ferret hamster gerbil hedgehog porcupine sloth wombat koala panda platypus narwhal
+blobfish pufferfish jellyfish octopus squid lobster crab shrimp clam oyster snail slug worm caterpillar beetle ladybug bumblebee wasp moth gnat
+frog toad newt salamander gecko iguana chameleon turtle tortoise crocodile alligator dinosaur raptor mammoth yak moose elk reindeer donkey mule
+pony piglet puppy pupper doggo kitten kitty catto floof snoot boop bork woof meow moo oink quack honk squeak ribbit
+hiss roar purr growl chirp tweet cluck gobble neigh baa hoot caw yelp yip arf ruff awoo screech squawk warble
+wobble wiggle jiggle giggle waddle wriggle squiggle squish squash squelch splat splash splosh plop plonk bonk bop bump thud thwack
+whack smack clunk clank clang ding dong zing zap zoom vroom whoosh swoosh swish fizzle sizzle crackle crunch munch chomp
+slurp gulp burp hiccup sneeze snort snore wheeze yawn sniffle tickle cuddle snuggle nuzzle smooch hug wink grin smirk
+chuckle chortle guffaw cackle titter snicker hoot yodel croon hum whistle mumble grumble rumble tumble fumble bumble stumble jumble crumble
+bamboozled flabbergast discombobulate hoodwink skedaddle scamper scurry skitter scoot shimmy sashay frolic gallivant canoodle dillydally lollygag shilly dawdle meander mosey
+bumbling doodle piddle fiddle diddle twiddle twaddle waffle prattle blather babble gibber jabber yammer natter chatter blab gab yap
+gobbledygook hogwash balderdash poppycock codswallop claptrap drivel rubbish nonsense tomfoolery buffoonery monkeyshines hijinks antics caper prank gag joke jest quip
+gizmo gadget doohickey thingamajig thingamabob whatchamacallit doodad widget contraption knickknack trinket bauble bobble doodle scribble squib blob glob dollop smidgen
+smidge skosh scoche oodles gobs heaps scads bunches wad hunk chunk lump clump knob nub stub nubbin doozy humdinger whopper
+lulu corker zinger bonanza hullabaloo brouhaha rigmarole hubbub ruckus rumpus fracas kafuffle palaver ballyhoo hoopla razzmatazz pizzazz hocus pocus abracadabra
+wizard witch goblin gremlin troll ogre gnome elf fairy pixie imp sprite yeti sasquatch bigfoot mermaid unicorn dragon phoenix kraken
+zombie vampire mummy skeleton ghost ghoul spook poltergeist werewolf alien martian robot ninja pirate viking cowboy clown jester mime juggler
+pants trousers underpants knickers bloomers britches socks slippers flipflop sandal clog galoshes wellies onesie pajamas pyjamas tutu poncho sombrero fez
+beanie bonnet tiara monocle moustache mustache beard whiskers eyebrow nostril belly tummy bellybutton butt tush pinky noggin
+bonkers bananas =bananas cuckoo loony wacky zany goofy silly daft barmy batty nutty nuts =nuts kooky quirky dorky nerdy geeky clumsy klutz
+chonky chonk smol smoll thicc fluffy fuzzy squishy squashy spongy gooey sticky slimy soggy crusty crunchy chewy bouncy wobbly jiggly
+wiggly giggly squiggly bubbly fizzy frothy foamy lumpy bumpy dumpy frumpy grumpy stumpy chunky funky clunky janky wonky ropey dodgy
+dinky teeny tiny =tiny weeny itsy bitsy ginormous humongous gigantic whopping jumbo mega =mega ultra =ultra super =super mondo colossal
+yikes whoops oops oopsie whoopsie zoinks jinkies egads gadzooks crikey cripes blimey golly gosh jeepers geez sheesh phew yowza yippee
+yahoo woohoo hooray huzzah kaboom kablooey kapow boom pow bam wham blam zonk zowie boing sproing twang poof presto voila
+yummy scrummy yuck yucky ick icky ew eww gross =gross grody nope yep yup yas yass okey dokey toodles cheerio
+booger snot goo gunk gloop slop sludge muck grime fluff lint crumb crumbs =crumbs dribble drool spittle toot poot fart
+poop poo poopy wee =wee potty loo plunger bidet whoopee cushion kazoo ukulele banjo tuba bagpipe accordion trombone
+cowbell vuvuzela maraca bongo gong xylophone glockenspiel harmonica jukebox disco boogie bogie jive hula conga limbo polka waltz tango twerk
+pizza burger hotdog fries =fries popcorn candy sweets cookie brownie sundae parfait trifle meringue macaron eclair strudel churro beignet
+snack nibble feast banquet picnic brunch elevenses toaster kettle teapot spatula whisk ladle colander spork tongs
+balloon confetti streamer glitter sparkle twinkle rainbow bubblegum trampoline pogo yoyo frisbee kite slinky marbles jacks hopscotch leapfrog tiddlywinks piggyback
+fiesta shindig hoedown jamboree rave carnival circus parade funfair puppet marionette mascot pinata kazoo sock muppet puppetry
+chaos mayhem pandemonium shambles fiasco debacle pickle blunder gaffe boo goof flub bungle botch fluke whoopsy kerplunk
+
+[slang]
+lol lmao lmfao rofl roflmao kek lulz haha hahaha hahahaha hehe hehehe hihi teehee xd
+bruh bro brah brruh dude dudette fam homie bestie bff squad crew yolo fomo jomo swag
+sus =sus rizz rizzler gyatt skibidi sigma =sigma gigachad chad simp stan yeet yoink yikes
+nocap bussin buss slay slaps =slaps slapped lit =lit goated goat vibe vibing vibes =vibes mood
+cringe cringey cheugy salty savage flex shook tea spill shade ghosted catfish noob newb
+pwned pwn gg ggs ggwp afk brb ttyl omg omfg wtf wth idk idc ikr imo imho tbh ngl fr
+frfr ong iykyk rn smh fml jk jkjk ily ilysm np nvm pls plz thx tysm yw asap tldr eli5
+doomscroll doomscrolling ratio ratioed cope copium hopium seethe mald touchgrass npc boomer zoomer millennial doomer bloomer coomer uwu owo rawr
+nom nomnom smol heckin henlo fren frens floofer boi boye sploot blep mlem derp derpy herp lurk lurker troll meme dank
+poggers pog pogchamp kappa monkas sadge copege glizzy drip dripping delulu solulu situationship rizzing mewing looksmaxxing aura fanum ohio grimace
+kiss villain glowup glow ick girlboss gaslight gatekeep mogging mog cooked yapping yapper brainrot
+hangry adorkable frenemy bromance staycation chillax chillin chill hype hyped lowkey highkey deadass finna gonna wanna gotta kinda sorta dunno lemme
+gimme innit oof welp meh bleh ugh argh aww awww yay yayy nooo woah whoa whaaat huh hmm hmmm eh
+
+[office]
+=synergy =synergies =synergize =circle back =per my last email =as per my last email =touch base =let's touch base =reach out =reaching out =deep dive =low hanging fruit =low-hanging fruit
+=move the needle =moving the needle =boil the ocean =take this offline =let's take this offline =ping me =ping you =loop in =looping in =loop you in =keep me in the loop =in the loop
+=bandwidth =no bandwidth =action item =action items =actionable =deliverable =deliverables =stakeholder =stakeholders =alignment =align on =aligned =realign =north star =roadmap =road map
+=quick win =quick wins =quick sync =quick call =quick question =hop on a call =jump on a call =hard stop =table this =let's table this =parking lot =put a pin in it =put a pin in that
+=double click =double-click =unpack that =let's unpack =drill down =granular =holistic =robust =seamless =leverage =leveraging =utilize =utilise =learnings =key learnings =takeaway =takeaways
+=best practice =best practices =value add =value-add =win-win =game changer =game-changer =paradigm =paradigm shift =disrupt =disruptive =disruption =pivot =pivoting =ideate =ideation
+=brainstorm =brainstorming =blue sky =outside the box =think outside the box =core competency =core competencies =mission critical =business as usual =going forward =moving forward
+=at the end of the day =on the same page =same page =gentle reminder =friendly reminder =just a reminder =just checking in =checking in =following up =follow up =just following up
+=hope this helps =hope this finds you well =i hope this email finds you well =as discussed =kindly =please advise =please see attached =see attached =thanks in advance =warm regards
+=kind regards =best regards =reply all =out of office =work life balance =wear many hats =many hats =hit the ground running =all hands =all-hands =town hall =stand up =standup
+=retro =retrospective =sprint =velocity =scope creep =blocker =blockers =unblock =bubble up =run it up the flagpole =run it up =socialize this =evangelize =thought leader
+=thought leadership =growth hacking =growth mindset =hustle =grind =crush it =crushing it =rockstar =ninja =guru =unicorn =headcount =rightsizing =restructure =offboarding
+=onboarding =upskill =upskilling =reskill =empower =empowering =ecosystem =verticals =go to market =go-to-market =kpi =kpis =okr =okrs =roi =eod =cob =wfh =rto
+=heads up =food for thought =elephant in the room =ducks in a row =get our ducks in a row =open the kimono =drink the kool-aid =peel the onion =the ask =our ask =net net
+=net-net =level set =level-set =sync up =circle up =tee up =flesh out =iron out =push back =pushback =step change =force multiplier =single source of truth =north-star
+=ai powered =ai-powered =ai first =ai-first =agentic =revolutionize =game changing =game-changing =cutting edge =cutting-edge =world class =world-class =best in class =best-in-class

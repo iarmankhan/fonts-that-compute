@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comic Words, a sensible font until you type banana</title>
+<meta name="description" content="A free font that looks like Inter until you type something funny. Then the word turns into Comic Relief, in colour, right as you type it.">
+<link rel="canonical" href="https://fonts.arman.wtf/comic/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Comic Words, a sensible font until you type banana">
+<meta property="og:description" content="Type normally and it looks like Inter. Type something funny and the word turns comic.">
+<meta property="og:url" content="https://fonts.arman.wtf/comic/">
+<meta property="og:image" content="https://fonts.arman.wtf/comic/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A plain sentence in which per my last email, goose, stakeholder and bruh have turned into colourful comic lettering, and the letters in sooooooo grow.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Comic Words, a sensible font until you type banana">
+<meta name="twitter:description" content="Type normally and it looks like Inter. Type something funny and the word turns comic.">
+<meta name="twitter:image" content="https://fonts.arman.wtf/comic/og.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="ComicWords.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+
+<header class="bar">
+  <a class="name" href="#top">Comic Words</a>
+  <a class="get" href="ComicWords.ttf" download>Download</a>
+</header>
+
+<main id="top">
+
+<section class="play">
+  <div class="intro">
+    <h1>A sensible font, right up until you type banana.</h1>
+    <p>Normal words are Inter. Funny ones turn into Comic Relief the moment you finish typing them. It all happens inside the font file.</p>
+  </div>
+
+  <textarea class="pad" id="pad" aria-label="Type anything" placeholder="Type something sensible. Then type noodle." spellcheck="false" autocomplete="off" autocapitalize="sentences" autocorrect="off" data-gramm="false" rows="6">Per my last email, the goose is now a key stakeholder. It tried to yeet a burrito at the quarterly review. Sooooo much honking.
+Circle back by noon, bruh, and bring a noodle.</textarea>
+
+  <div class="dock js-only" role="group" aria-label="Things to type">
+    <button class="btn solid" id="surprise" type="button">Surprise me</button>
+    <button class="btn" type="button" data-sample="email">Corporate email</button>
+    <button class="btn" type="button" data-sample="chat">Group chat</button>
+    <button class="btn" type="button" data-sample="story">Bedtime story</button>
+    <button class="btn" id="clear" type="button">Clear</button>
+  </div>
+</section>
+
+<section class="stretch">
+  <div class="split">
+    <h2>Lean on a letter and it gets louder.</h2>
+    <div class="aside">
+      <p>Drag out a sooooo or a shhhhh and the extra letters come out bigger and bigger.</p>
+      <button class="btn solid js-only" id="hold" type="button">Hold this down</button>
+    </div>
+  </div>
+  <p class="loud" id="loud" aria-hidden="true">nooooooo</p>
+</section>
+
+<section class="words js-only" id="words">
+  <div class="split">
+    <h2>3,453 words and phrases it can’t take seriously.</h2>
+    <div class="aside">
+      <label for="find">Look one up</label>
+      <input class="find" id="find" type="text" placeholder="walrus" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" enterkeyhint="search">
+    </div>
+  </div>
+  <p class="verdict" id="verdict" role="status"></p>
+  <div class="wall" id="wall"></div>
+</section>
+
+<section class="take" id="download">
+  <h2>Go on, yoink it.</h2>
+  <div class="take-body">
+    <div>
+      <a class="btn solid big" href="ComicWords.ttf" download>Download ComicWords.ttf</a>
+      <p class="small">Free, 600 KB. For a website, take <a href="ComicWords.woff2" download>ComicWords.woff2</a>.</p>
+    </div>
+    <ol>
+      <li>Open the file and press Install.</li>
+      <li>Pick Comic Words in any app’s font menu.</li>
+      <li>Type something sensible. Then type noodle.</li>
+    </ol>
+  </div>
+  <p class="small tip">Using Word? Tick Use Contextual Alternates under Font, then Advanced.</p>
+</section>
+
+</main>
+
+<footer>
+  <p class="signoff">Warm regards,<br>Comic Words</p>
+  <div>
+    <p>The normal letters are Inter, copyright 2020 The Inter Project Authors (<a href="Inter-OFL.txt">licence</a>). The funny ones are Comic Relief, copyright 2013 The Comic Relief Project Authors (<a href="ComicRelief-OFL.txt">licence</a>). Comic Words is a modified version of both, under the same SIL Open Font License 1.1.</p>
+    <p>There are more odd fonts next door: <a href="https://fonts.arman.wtf/">a neural network and a calculator, inside fonts</a>.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

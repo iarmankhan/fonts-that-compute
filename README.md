@@ -7,6 +7,7 @@ Fonts that do their work inside OpenType shaping rules, while the browser lays o
 - **Digit reader:** a neural network with 20 hidden neurons names a digit drawn on a 5×7 grid.
 - **Math:** adds, subtracts, multiplies, divides and sorts, using substitution rules.
 - **Voice font maker** ([https://fonts.arman.wtf/voice/](https://fonts.arman.wtf/voice/)): builds a font that underlines the phrases you never want to write. See [VOICE-FONT.md](VOICE-FONT.md).
+- **Comic Words** ([fonts.arman.wtf/comic/](https://fonts.arman.wtf/comic/)): funny words turn comic as you type them. Built by `comic/build.py` from `comic/words.txt`.
 
 Timings are in [BENCHMARKS.md](experiments/neural/BENCHMARKS.md).
 
