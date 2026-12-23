@@ -10,6 +10,9 @@ rm public/README.md
 cp -r "$here/web" "$here/engine" "$here/presets" "$here/index.html" public/voice/
 rm public/voice/engine/check.py
 cp -r "$here/comic/site" public/comic
+# Give the font a new address whenever it changes, so no browser keeps showing an old one.
+v=$(cat public/comic/ComicWords.woff2 public/comic/ComicWords.ttf | sha256sum | cut -c1-10)
+sed -i -E "s/ComicWords\.(woff2|ttf)([\"')])/ComicWords.\1?v=$v\2/g" public/comic/index.html public/comic/style.css public/comic/app.js public/comic/secrets.js
 printf '{"name":"fonts-that-compute","private":true}\n' > package.json
 cat > cloudflare.config.ts <<'CONFIG'
 import { defineConfig } from "cf/config";
