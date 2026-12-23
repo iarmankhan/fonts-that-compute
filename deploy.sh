@@ -1,5 +1,5 @@
 #!/bin/sh
-# Publish the demo at / and the voice font maker at /voice/ to Cloudflare. Needs a signed-in `cf`.
+# Publish the demo at / and the voice font maker at /voice/ to Cloudflare. Needs a signed-in Cloudflare CLI (`cf`).
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 out=$(mktemp -d)
@@ -10,5 +10,12 @@ rm public/README.md
 cp -r "$here/web" "$here/engine" "$here/presets" "$here/index.html" public/voice/
 rm public/voice/engine/check.py
 printf '{"name":"fonts-that-compute","private":true}\n' > package.json
-npm install --silent --save-dev wrangler@latest
-cf deploy ./public
+cat > cloudflare.config.ts <<'CONFIG'
+import { defineConfig } from "cf/config";
+
+export default defineConfig({
+  worker: { name: "fonts-that-compute", compatibilityDate: "2026-10-06", observability: { enabled: true } },
+});
+CONFIG
+npm install --silent --save-dev cf@1.3 wrangler@4
+npx cf deploy ./public
