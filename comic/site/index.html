@@ -28,14 +28,17 @@
 
 <header class="bar">
   <a class="name" href="#top">Comic Words</a>
-  <a class="get" href="ComicWords.ttf" download>Download</a>
+  <div class="links">
+    <a class="tally js-only" id="tally" href="#secrets">Secrets <span id="count">0/12</span></a>
+    <a class="get" href="ComicWords.ttf" download>Download</a>
+  </div>
 </header>
 
 <main id="top">
 
 <section class="play">
   <div class="intro">
-    <h1>A sensible font, right up until you type banana.</h1>
+    <h1>A sensible font, right up until you type <span class="fruit"><button class="plain" id="peel" type="button">banana</button>.</span></h1>
     <p>Normal words are Inter. Funny ones turn into Comic Relief the moment you finish typing them. It all happens inside the font file.</p>
   </div>
 
@@ -64,7 +67,7 @@ Circle back by noon, bruh, and bring a noodle.</textarea>
 
 <section class="words js-only" id="words">
   <div class="split">
-    <h2>3,453 words and phrases it can’t take seriously.</h2>
+    <h2>3,443 words and phrases it can’t take seriously.</h2>
     <div class="aside">
       <label for="find">Look one up</label>
       <input class="find" id="find" type="text" placeholder="walrus" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" enterkeyhint="search">
@@ -74,12 +77,31 @@ Circle back by noon, bruh, and bring a noodle.</textarea>
   <div class="wall" id="wall"></div>
 </section>
 
+<section class="secrets js-only" id="secrets">
+  <div class="split">
+    <h2>And 12 secrets it keeps to itself.</h2>
+    <div class="aside">
+      <p>Most of them are typed. Two are hiding on this page. Find all 12 and something official happens.</p>
+    </div>
+  </div>
+  <ol class="list" id="list"></ol>
+  <div class="award" id="award" hidden>
+    <canvas id="paper" width="1600" height="1100" role="img"></canvas>
+    <div>
+      <label for="awardee">Make it out to</label>
+      <input class="find" id="awardee" type="text" maxlength="40" placeholder="A Very Serious Person" spellcheck="false" autocomplete="off" autocorrect="off">
+      <button class="btn solid" id="frame" type="button">Save the certificate</button>
+    </div>
+  </div>
+  <button class="btn quiet" id="reset" type="button" hidden>Forget everything</button>
+</section>
+
 <section class="take" id="download">
   <h2>Go on, yoink it.</h2>
   <div class="take-body">
     <div>
       <a class="btn solid big" href="ComicWords.ttf" download>Download ComicWords.ttf</a>
-      <p class="small">Free, 600 KB. For a website, take <a href="ComicWords.woff2" download>ComicWords.woff2</a>.</p>
+      <p class="small">Free, 700 KB. For a website, take <a href="ComicWords.woff2" download>ComicWords.woff2</a>.</p>
     </div>
     <ol>
       <li>Open the file and press Install.</li>
@@ -93,13 +115,17 @@ Circle back by noon, bruh, and bring a noodle.</textarea>
 </main>
 
 <footer>
-  <p class="signoff">Warm regards,<br>Comic Words</p>
+  <p class="signoff"><button class="plain" id="regards" type="button">Warm regards,</button><br>Comic Words</p>
   <div>
     <p>The normal letters are Inter, copyright 2020 The Inter Project Authors (<a href="Inter-OFL.txt">licence</a>). The funny ones are Comic Relief, copyright 2013 The Comic Relief Project Authors (<a href="ComicRelief-OFL.txt">licence</a>). Comic Words is a modified version of both, under the same SIL Open Font License 1.1.</p>
     <p>There are more odd fonts next door: <a href="https://fonts.arman.wtf/">a neural network and a calculator, inside fonts</a>.</p>
   </div>
 </footer>
 
+<div class="sky" id="sky" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"><p><span class="secret" id="toast-word"></span><span id="toast-note"></span><a id="toast-link" href="#award" hidden>See your certificate</a></p></div>
+
 <script src="app.js"></script>
+<script src="secrets.js"></script>
 </body>
 </html>

@@ -16,6 +16,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-bottom: 110px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
@@ -32,6 +33,12 @@ a:hover { text-decoration-thickness: 2px; }
 button, input, textarea { font: inherit; font-feature-settings: inherit; color: inherit; letter-spacing: normal; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 ::selection { background: #dfe8f7; }
+/* Text that happens to be pressable. */
+.plain { position: relative; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform 260ms cubic-bezier(.3, 2.2, .5, 1); }
+.plain::after { content: ""; position: absolute; inset: -10px; }
+.plain:active { transform: scale(1.08, 0.8); transition-duration: 60ms; }
+.nojs .plain { pointer-events: none; }
+.fruit { white-space: nowrap; }
 .nojs .js-only { display: none; }
 .small { color: var(--quiet); font-size: max(15px, 0.85em); }
 
@@ -49,6 +56,8 @@ button, input, textarea { font: inherit; font-feature-settings: inherit; color: 
 
 .bar { display: flex; align-items: center; justify-content: space-between; padding: 14px var(--gutter); }
 .bar a { padding: 10px 0; }
+.links { display: flex; gap: clamp(16px, 2.4vw, 36px); }
+.tally { font-variant-numeric: tabular-nums; }
 .name { text-decoration: none; }
 
 /* The pad */
@@ -81,6 +90,47 @@ section + section { margin-top: var(--gap); }
 .wall button:hover { background: #eaf0fa; }
 .wall button:active { transform: scale(1.05, 0.86); }
 
+/* Secrets are inked out until somebody finds them. */
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 0 clamp(24px, 3vw, 56px); margin-top: clamp(28px, 3vw, 56px); padding: 0 var(--gutter); list-style: none; font-size: inherit; }
+.list li { margin: 0; padding: 14px 0 18px; border-top: 1px solid var(--line); }
+.secret { --size: clamp(26px, 2.3vw, 42px); position: relative; width: fit-content; font-size: var(--size); line-height: calc(var(--size) * 1.7); white-space: nowrap; }
+.secret.long { font-size: clamp(16px, 1.3vw, 24px); }
+.list .secret::after { content: ""; position: absolute; inset: 20% -4px 16%; border-radius: 3px; background: var(--ink); transform-origin: right; transition: transform 500ms cubic-bezier(.7, 0, .2, 1) 200ms; }
+.list li:not(.found) .secret { color: transparent; user-select: none; -webkit-user-select: none; }
+.list li:nth-child(3n + 1):not(.found) .secret { padding-right: 1.6em; }
+.list li:nth-child(4n + 2):not(.found) .secret { padding-right: 3.2em; }
+.list li:nth-child(5n + 3):not(.found) .secret { padding-right: 2.3em; }
+.list .found .secret::after { transform: scaleX(0); }
+.quiet { margin: 22px calc(var(--gutter) - 20px) 0; border-color: transparent; }
+.award { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px clamp(32px, 5vw, 96px); align-items: end; margin-top: clamp(36px, 4vw, 72px); padding: 0 var(--gutter); }
+.award canvas { display: block; width: 100%; height: auto; }
+.award label { display: block; }
+.award .btn { margin-top: 22px; }
+
+.sky { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
+.sky span { position: absolute; top: 0; left: 0; font-size: clamp(22px, 2.3vw, 42px); line-height: 1.6; white-space: nowrap; }
+.toast { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: center; padding: 10px 16px; pointer-events: none; visibility: hidden; opacity: 0; transform: translateY(-110%); transition: transform 420ms cubic-bezier(.3, 1.6, .5, 1), opacity 160ms, visibility 0s 420ms; }
+.toast.on { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.toast p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 18px; max-width: 100%; padding: 4px 24px 6px; border: 1.5px solid var(--ink); border-radius: 26px; background: var(--paper); }
+
+/* The old cheat code rules the paper in the font's six colours. */
+.cheat .pad {
+  --rule: calc(var(--row) - 3px);
+  background-image: linear-gradient(
+    transparent var(--rule), #e5484d 0 var(--row),
+    transparent 0 calc(var(--row) + var(--rule)), #2563eb 0 calc(var(--row) * 2),
+    transparent 0 calc(var(--row) * 2 + var(--rule)), #12845a 0 calc(var(--row) * 3),
+    transparent 0 calc(var(--row) * 3 + var(--rule)), #d97706 0 calc(var(--row) * 4),
+    transparent 0 calc(var(--row) * 4 + var(--rule)), #8e4ec6 0 calc(var(--row) * 5),
+    transparent 0 calc(var(--row) * 5 + var(--rule)), #d6409f 0);
+  background-size: 100% calc(var(--row) * 6);
+  animation: rows 1.5s steps(6) 3;
+}
+@keyframes rows { to { background-position-y: calc(var(--row) * 6); } }
+.toast.on a { pointer-events: auto; padding: 8px 0; }
+.award { scroll-margin-top: 24px; }
+.ghost { position: absolute; top: 0; left: 0; visibility: hidden; white-space: pre-wrap; overflow-wrap: break-word; }
+
 .take { padding: 0 var(--gutter); }
 .take h2 { font-size: clamp(52px, 9.4vw, 176px); line-height: 1.1; max-width: none; }
 .take-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px clamp(32px, 5vw, 96px); margin-top: clamp(28px, 3vw, 56px); align-items: start; }
@@ -96,7 +146,7 @@ footer p + p { margin-top: 1em; }
 footer div { color: var(--quiet); font-size: max(15px, 0.85em); }
 
 @media (max-width: 760px) {
-  .intro, .split, .take-body, footer { grid-template-columns: minmax(0, 1fr); }
+  .intro, .split, .take-body, .award, footer { grid-template-columns: minmax(0, 1fr); }
   :root { --around: 360px; }
   .dock { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .dock::-webkit-scrollbar { display: none; }
@@ -106,5 +156,7 @@ footer div { color: var(--quiet); font-size: max(15px, 0.85em); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .wall button { transition: none; }
+  .btn, .plain, .wall button, .list .secret::after { transition: none; }
+  .toast { transform: none; transition: opacity 160ms, visibility 0s 160ms; }
+  .cheat .pad { animation: none; }
 }

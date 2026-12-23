@@ -28,6 +28,40 @@ from voicefont import _rename, _shorter_match, normalize  # noqa: E402
 COLORS = ["#e5484d", "#2563eb", "#12845a", "#d97706", "#8e4ec6", "#d6409f"]
 LETTERS = "abcdefghijklmnopqrstuvwxyz"
 STRETCHY = "aeiouyshmrfz"
+
+# Easter eggs: words with their own effect. They are left out of words.json so the page does not spoil them.
+EGGS = {
+    "tiny": ["tiny", "smol", "teeny", "whisper"],
+    "huge": ["huge", "chonk", "chonky", "absolute unit"],
+    "flip": ["australia", "upside down", "flip"],
+    "mirror": ["backwards", "mirror", "reverse uno"],
+    "wave": ["wave", "wavy", "wobble", "wiggly", "ocean"],
+    "rainbow": ["rainbow", "party", "disco", "yay", "arman", "upupdowndownleftrightleftrightba"],
+}
+# Typed phrases that are drawn as something else entirely. The text itself never changes.
+SWAPS = {"comic sans": "we don't say that here", "this is fine": "this is not fine"}
+EFFECT_OF = {word: effect for effect, words in EGGS.items() for word in words}
+# effect -> (colour index, transform for a glyph of the given advance width)
+SHAPES = {
+    "tiny": (4, lambda w: ((0.55, 0, 0, 0.55, 0, 0), 0.55)),
+    "huge": (0, lambda w: ((1.45, 0, 0, 1.45, 0, 0), 1.45)),
+    "flip": (2, lambda w: ((-1, 0, 0, -1, w, 1100), 1)),
+    "mirror": (3, lambda w: ((-1, 0, 0, 1, w, 0), 1)),
+    "up": (1, lambda w: ((1, 0, 0, 1, 0, 230), 1)),
+    "down": (2, lambda w: ((1, 0, 0, 1, 0, -170), 1)),
+}
+
+
+def mark_names(word, count):
+    """The substitution lookup for each character of a matched word."""
+    effect = EFFECT_OF.get(word)
+    if effect == "rainbow":
+        return [f"MARK{i % len(COLORS)}" for i in range(count)]
+    if effect == "wave":
+        return ["FXup" if i % 2 == 0 else "FXdown" for i in range(count)]
+    if effect:
+        return [f"FX{effect}"] * count
+    return [f"MARK{zlib.crc32(word.encode()) % len(COLORS)}"] * count
 SIZES = [1.18, 1.36, 1.54, 1.72, 1.9]
 RULES_PER_SUBTABLE = 250  # words per subtable; keeps each under the 64 KB offset limit
 
@@ -62,7 +96,7 @@ def word_list():
             for token in tokens:
                 word = token.lstrip("=")
                 words += [word] if group == "slang" or word in exact else forms(word)
-    return normalize(words)
+    return normalize(words + list(EFFECT_OF))
 
 
 def outline(source, name, scale):
@@ -73,7 +107,7 @@ def outline(source, name, scale):
     return pen.glyph()
 
 
-def word_subtables(font, words, variants, every):
+def word_subtables(font, words, variants, every, lookup_ids):
     """Chaining rules (format 2), a few subtables per first letter. A class is one character."""
     alphabet = sorted(set("".join(words)))
     number = {c: i + 1 for i, c in enumerate(alphabet)}
@@ -95,10 +129,9 @@ def word_subtables(font, words, variants, every):
         r.Input, r.InputGlyphCount = [number[c] for c in word[1:]], len(word)
         r.LookAhead, r.LookAheadGlyphCount = [1] * after, after
         r.SubstLookupRecord = []
-        lookup = zlib.crc32(marked.encode()) % len(COLORS)  # MARK0.. are the first lookups
-        for index in range(len(marked)):
+        for index, name in enumerate(mark_names(marked, len(marked)) if marked else []):
             record = ot.SubstLookupRecord()
-            record.SequenceIndex, record.LookupListIndex = index, lookup
+            record.SequenceIndex, record.LookupListIndex = index, lookup_ids[name]
             r.SubstLookupRecord.append(record)
         r.SubstCount = len(marked)
         return r
@@ -151,7 +184,7 @@ def build(words):
         add(name, pen.glyph(), hmtx[base][0])
         layers[name] = [(base, color)]
 
-    chars = set("".join(words)) | set(LETTERS) | {c.upper() for c in LETTERS}
+    chars = set("".join(words)) | set("".join(SWAPS.values())) | set(LETTERS) | {c.upper() for c in LETTERS}
     chars |= {c.upper() for c in chars if c.upper() != c}
     if "'" in chars:
         chars.add("\u2019")
@@ -170,6 +203,41 @@ def build(words):
             add(base + ".o", outline(comic, source, size), round(comic["hmtx"][source][0] * size))
             tinted(base, base + ".o", level % len(COLORS))
 
+    letters = [c for c in chars if c.isalnum() or c in " '-"]
+    for effect, (color, shape) in SHAPES.items():
+        for c in letters:
+            source = comic_cmap[ord(c)]
+            width = comic["hmtx"][source][0]
+            matrix, grow = shape(width)
+            record = DecomposingRecordingPen(comic.getGlyphSet())
+            comic.getGlyphSet()[source].draw(record)
+            pen = TTGlyphPen(None)
+            record.replay(TransformPen(pen, matrix))
+            base = f"fx{effect}.{cmap[ord(c)]}"
+            add(base + ".o", pen.glyph(), round(width * grow))
+            tinted(base, base + ".o", color)
+
+    # A heart for "<3", and whole replacement phrases drawn as one wide glyph each.
+    pen = TTGlyphPen(None)
+    pen.moveTo((700, 0))
+    pen.qCurveTo((60, 560), (60, 980))
+    pen.qCurveTo((60, 1460), (480, 1460))
+    pen.qCurveTo((700, 1460), (700, 1180))
+    pen.qCurveTo((700, 1460), (920, 1460))
+    pen.qCurveTo((1340, 1460), (1340, 980))
+    pen.qCurveTo((1340, 560), (700, 0))
+    pen.closePath()
+    add("egg.heart.o", pen.glyph(), 1400)
+    tinted("egg.heart", "egg.heart.o", 0)
+    for number, shown in enumerate(SWAPS.values()):
+        pen, x = TTGlyphPen(dict.fromkeys(order)), 0
+        for c in shown:
+            name = f"cm.{cmap[ord(c)]}"
+            pen.addComponent(name, (1, 0, 0, 1, x, 0))
+            x += hmtx[name][0]
+        add(f"egg.swap{number}.o", pen.glyph(), x)
+        tinted(f"egg.swap{number}", f"egg.swap{number}.o", 5)
+
     font.setGlyphOrder(order)
     glyf.glyphOrder = order
 
@@ -183,6 +251,7 @@ def build(words):
     # Every letter or digit, including the swapped ones, counts as part of a word.
     alnum = [cmap[ord(c)] for c in cmap_chars(cmap) if c.isalnum()]
     swapped = [f"c{k}.{cmap[ord(c)]}" for k in range(len(COLORS)) for c in chars if c.isalnum()]
+    swapped += [f"fx{e}.{cmap[ord(c)]}" for e in SHAPES for c in chars if c.isalnum()]
     every = sorted(set(alnum) | set(swapped))
 
     code = ["languagesystem DFLT dflt;", "languagesystem latn dflt;", f"@word = {cls(every)};"]
@@ -190,6 +259,11 @@ def build(words):
         code.append(f"lookup MARK{k} {{")
         code += [f"  sub {cmap[ord(c)]} by c{k}.{cmap[ord(c)]};" for c in chars]
         code.append(f"}} MARK{k};")
+    letters = [c for c in chars if c.isalnum() or c in " '-"]
+    for effect in SHAPES:
+        code.append(f"lookup FX{effect} {{")
+        code += [f"  sub {cmap[ord(c)]} by fx{effect}.{cmap[ord(c)]};" for c in letters]
+        code.append(f"}} FX{effect};")
     # Matches nothing, but stops Chrome reusing stale shaping while you type.
     code.append(f"@any = {cls(sorted({*every, *(cmap[ord(c)] for c in chars)}))};")
     code.append("lookup RESHAPE { ignore sub @any' @any; } RESHAPE;")
@@ -212,10 +286,18 @@ def build(words):
         stretch.append(f"  sub {top} {both}' lookup grow{len(SIZES) - 1}{c};")
         stretch.append(f"  sub {both} {both} {both}' lookup grow0{c};")
     code += ["lookup STRETCH useExtension {", *stretch, "} STRETCH;"]
-    code.append("feature calt { lookup RESHAPE; lookup WORDS; lookup STRETCH; } calt;")
+    code.append("lookup SWAP {")
+    code.append(f"  sub {cmap[ord('<')]} {cmap[ord('3')]} by egg.heart;")
+    for number, typed in enumerate(SWAPS):
+        code.append(f"  sub {' '.join(cls(variants(c)) for c in typed)} by egg.swap{number};")
+    code.append("} SWAP;")
+    code.append("feature calt { lookup RESHAPE; lookup WORDS; lookup STRETCH; lookup SWAP; } calt;")
     addOpenTypeFeaturesFromString(font, "\n".join(code), tables=["GSUB"])
-    placeholder = font["GSUB"].table.LookupList.Lookup[len(COLORS) + 1]
-    placeholder.SubTable = word_subtables(font, words, variants, every)
+    # Lookups are numbered in the order they are defined above.
+    names = [f"MARK{k}" for k in range(len(COLORS))] + [f"FX{e}" for e in SHAPES]
+    lookup_ids = {name: i for i, name in enumerate(names)}
+    placeholder = font["GSUB"].table.LookupList.Lookup[len(names) + 1]
+    placeholder.SubTable = word_subtables(font, words, variants, every, lookup_ids)
     placeholder.SubTableCount = len(placeholder.SubTable)
 
     rgba = [tuple(int(h[i : i + 2], 16) / 255 for i in (1, 3, 5)) + (1.0,) for h in COLORS]
@@ -272,6 +354,19 @@ def check(data, words):
         ("noooo", "...##"),
     ]:
         expect(text, [c == "#" for c in spec])
+    order = TTFont(io.BytesIO(data)).getGlyphOrder()
+    total = len(TTFont(io.BytesIO(data)).getGlyphOrder())
+
+    def glyph_count(text):
+        buffer = hb.Buffer()
+        buffer.add_str(text)
+        buffer.guess_segment_properties()
+        hb.shape(face, buffer)
+        return len(buffer.glyph_infos)
+
+    for text, count in [("<3", 1), ("comic sans", 1), ("Comic Sans", 1), ("this is fine", 1), ("comics", 6)]:
+        if glyph_count(text) != count:
+            failures.append((text, glyph_count(text), count))
     started = time.time()
     line = " ".join(random.Random(1).choices(["the", "banana", "report", "yeet", "circle back", "and"], k=200))
     comic(line)
@@ -289,7 +384,7 @@ if __name__ == "__main__":
     print(f"{len(words)} words and phrases, {len(data) // 1024} KB, built in {time.time() - started:.0f}s")
     (HERE / "site").mkdir(exist_ok=True)
     (HERE / "site/ComicWords.ttf").write_bytes(data)
-    (HERE / "site/words.json").write_text(json.dumps(words))
+    (HERE / "site/words.json").write_text(json.dumps([w for w in words if w not in EFFECT_OF]))
     web = TTFont(io.BytesIO(data))
     web.flavor = "woff2"
     web.save(HERE / "site/ComicWords.woff2")
