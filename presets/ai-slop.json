@@ -1,0 +1,24 @@
+{
+  "name": "Slop Spotter",
+  "color": "#2563eb",
+  "phrases": [
+    "delve", "delve into", "delves into", "delving into",
+    "tapestry", "rich tapestry", "testament to", "a testament to",
+    "ever-evolving", "ever-changing", "fast-paced world", "in today's fast-paced world",
+    "in today's digital age", "in the realm of", "landscape of", "navigate the complexities",
+    "it's worth noting", "it is worth noting", "it's important to note", "it is important to note",
+    "needless to say", "that being said", "when it comes to", "at its core",
+    "game-changer", "game-changing", "groundbreaking", "revolutionize", "revolutionary",
+    "cutting-edge", "state-of-the-art", "seamless", "seamlessly", "robust",
+    "leverage", "leveraging", "harness the power", "unlock the potential", "unleash",
+    "empower", "empowering", "elevate", "supercharge", "streamline",
+    "foster", "fostering", "underscores", "underscores the importance", "pivotal", "crucial",
+    "multifaceted", "intricate", "meticulous", "meticulously", "holistic", "synergy",
+    "let that sink in", "here's the thing", "here's the kicker", "the best part?",
+    "not just a", "isn't just a", "more than just a", "whether you're a",
+    "look no further", "buckle up", "let's dive in", "dive deep", "deep dive",
+    "take it to the next level", "a beacon of", "embark on", "embark on a journey",
+    "moreover", "furthermore", "in conclusion", "in summary", "in essence", "ultimately,",
+    "i hope this email finds you well", "great question", "you're absolutely right"
+  ]
+}

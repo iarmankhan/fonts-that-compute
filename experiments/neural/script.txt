@@ -1,0 +1,1 @@
+hello, i am a font. there is no server and no javascript in here. a tiny neural network lives inside my shaping rules. each time you type a tilde, it runs once and picks the next letter. i learned this little speech by heart. your browser does all of that math as it draws me. fonts were never meant to think, but here we are.

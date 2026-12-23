@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A font with a neural network inside it</title>
+<meta name="description" content="Type ~ and the font file works out the next letter. No server, no model download, just substitution rules in a TrueType font.">
+<meta property="og:title" content="A font with a neural network inside it">
+<meta property="og:description" content="Type ~ and the font file works out the next letter.">
+<meta property="og:url" content="https://iarmankhan.github.io/fonts-that-compute/">
+<meta property="og:image" content="https://iarmankhan.github.io/fonts-that-compute/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dcdfe6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fff38a'/%3E%3Cpath d='M6 19c3-7 7-7 10-3s7 4 10-3' fill='none' stroke='%238c5cf5' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = "js fonts-off";</script>
+</head>
+<body>
+
+<header class="bar">
+  <a class="name" href="#top">Fonts that compute</a>
+  <button class="switch" id="font-switch" type="button" role="switch" aria-checked="false" aria-label="Fonts">
+    <span class="switch-word">Fonts <b class="is-off">off</b><b class="is-on">on</b></span>
+    <span class="track"><span class="knob"></span></span>
+  </button>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="intro">
+    <h1>A font with a neural network inside it.</h1>
+    <p>I typed the black words and then a row of tildes. The font file worked out every purple letter while your browser was laying out the text.</p>
+  </div>
+
+  <!-- These lines are plain text. With JavaScript turned off the font still fills them in. -->
+  <div class="speech" id="speech" aria-label="The font recites its speech"><div class="speech-inner">
+    <div class="row"><div class="clip"><span class="line">this first part gives the font room to think. hello, ~~~~~~~~~~~~</span></div></div>
+    <div class="row"><div class="clip"><span class="line">this first part gives the font room to think. there is ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></div></div>
+    <div class="row"><div class="clip"><span class="line">this first part gives the font room to think. a tiny ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></div></div>
+    <div class="row"><div class="clip"><span class="line">this first part gives the font room to think. each time you type ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></div></div>
+    <div class="row"><div class="clip"><span class="line">this first part gives the font room to think. i learned ~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></div></div>
+    <div class="row"><div class="clip"><span class="line">this first part gives the font room to think. your browser ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></div></div>
+    <div class="row"><div class="clip"><span class="line">this first part gives the font room to think. fonts were ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></div></div>
+  </div></div>
+
+  <div class="under">
+    <p>It learned this one 326-character speech by heart. It recites; it does not come up with anything new.<span class="wide-only js-only"> The times on the right are how long your browser took to lay out each line.</span></p>
+    <button class="btn js-only" id="runup" type="button" aria-pressed="false">Show the start of each line</button>
+  </div>
+  <p class="runup-note" id="runup-note" hidden>Each line begins with the same 46 characters, parked off the left edge. HarfBuzz, the text engine in Chrome, allows more work on longer text, and the network needs that allowance.</p>
+</section>
+
+<section class="press js-only" id="writer">
+  <div class="press-head">
+    <div>
+      <h2>One tilde, one letter.</h2>
+      <p>Press the key or type in the line yourself. Each ~ runs the network once: it looks at the last six characters and names the next one.</p>
+      <div class="chips" id="starts" role="group" aria-label="Start the line with">
+        <button type="button" aria-pressed="true">hello, </button>
+        <button type="button" aria-pressed="false">each time </button>
+        <button type="button" aria-pressed="false">i learned </button>
+        <button type="button" aria-pressed="false">fonts were </button>
+        <button type="button" aria-pressed="false">i like soup, </button>
+      </div>
+    </div>
+    <button class="key" id="tilde-key" type="button" aria-label="Type a tilde"><span>~</span></button>
+  </div>
+  <div class="band"><input class="line-input" id="writer-input" aria-label="Line for the writer font" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" value="this first part gives the font room to think. hello, "></div>
+  <div class="stored">
+    <span>What is in the text box</span>
+    <output id="writer-raw"></output>
+    <button class="btn" id="writer-clear" type="button">Clear the tildes</button>
+  </div>
+  <p class="status" id="writer-status" aria-live="polite"></p>
+</section>
+
+<section class="digits" id="digits">
+  <div class="digits-top">
+    <div class="digits-copy">
+      <h2>Draw a digit. The font reads it.</h2>
+      <p>Each square is a # or a . in one line of text. After the = a second network, with 20 neurons, names the digit.</p>
+      <div class="js-only">
+        <div class="chips tens" id="presets" role="group" aria-label="Draw an example digit"></div>
+        <div class="chips">
+          <button class="btn" id="smudge" type="button">Flip 3 random squares</button>
+          <button class="btn" id="wipe" type="button">Clear</button>
+        </div>
+      </div>
+      <p class="small">I flipped 3 random squares in 2,000 drawings and it still read 1,998 of them correctly. It always answers with a digit, even for an empty grid.</p>
+    </div>
+    <div class="grid js-only" id="grid" role="group" aria-label="Drawing grid, 5 by 7"></div>
+    <div class="answer" aria-hidden="true"><span class="digit-text" id="digit-big">#####....#...#...#...#....#....#...=</span></div>
+  </div>
+  <div class="band strip"><span class="digit-text" id="digit-line">#####....#...#...#...#....#....#...=</span></div>
+</section>
+
+<section class="sums" id="abacus">
+  <div class="sums-head">
+    <h2>A third font does sums and sorting.</h2>
+    <p>No network in this one, only rules. Adding swaps a digit for a higher digit, and carries ripple to the left. Sorting swaps neighbours until they are in order. Up to six digits on each side of the +.</p>
+  </div>
+  <div class="band sum"><input class="line-input" id="sum-input" aria-label="Sum" spellcheck="false" autocomplete="off" inputmode="text" value="347+589="></div>
+  <div class="chips gutter js-only" data-for="sum-input">
+    <button type="button">347+589=</button><button type="button">98765+4321=</button><button type="button">999999+999999=</button>
+  </div>
+  <div class="band sum"><input class="line-input" id="sort-input" aria-label="Sort" spellcheck="false" autocomplete="off" autocapitalize="none" value="sort:31415"></div>
+  <div class="chips gutter js-only" data-for="sort-input">
+    <button type="button">sort:31415</button><button type="button">sort:9876543210</button><button type="button">sort:20261223</button>
+  </div>
+</section>
+
+<section class="how js-only" id="how">
+  <div class="how-head">
+    <h2>What one ~ does.</h2>
+    <p>Fonts can carry rules that swap one glyph for another, the way f and i become a ligature. Give the font a glyph for every number and swapping becomes arithmetic.</p>
+  </div>
+  <div class="trace-line" id="trace-line" aria-hidden="true"></div>
+  <div class="trace-cells" aria-hidden="true">
+    <figure><figcaption>32 neurons</figcaption><div class="cells" id="neurons"></div></figure>
+    <figure><figcaption>10 outputs</figcaption><div class="cells" id="outputs"></div></figure>
+  </div>
+  <div class="trace-foot">
+    <p id="trace-text" aria-live="polite"></p>
+    <div class="trace-controls">
+      <button class="btn" id="trace-back" type="button">Back</button>
+      <button class="btn" id="trace-next" type="button">Next</button>
+      <button class="btn solid" id="trace-play" type="button">Play</button>
+      <span id="trace-count"></span>
+    </div>
+  </div>
+  <div class="facts">
+    <p><b>127 number glyphs.</b> One for each value from −63 to 63. None has any ink or width, so you never see them. In the picture above I gave them ink.</p>
+    <p><b>5,930 weights.</b> Whole numbers from −7 to 7, trained in Python and written out as substitution rules.</p>
+    <p><b>52 copies.</b> The rules are listed once for every ~ they can handle, so each ~ gets its own run. That is why a line stops at 52.</p>
+  </div>
+  <p class="small gutter">The numbers are a recording of what HarfBuzz held in memory while it shaped “hello, ~” with this font.</p>
+</section>
+
+<section class="proof" id="proof">
+  <h2>Check it yourself.</h2>
+  <div class="checks">
+    <div>
+      <h3>Switch the fonts off</h3>
+      <p>The switch at the top swaps in ordinary Inter. The text on the page stays the same, and you see what was really typed.</p>
+    </div>
+    <div>
+      <h3>Copy a line</h3>
+      <p>Select any line on this page and copy it. You get tildes, because the letters only exist in the drawing.</p>
+      <div class="js-only">
+        <button class="btn" id="copy-line" type="button">Put a copied line in this box</button>
+        <textarea id="paste" rows="4" spellcheck="false" aria-label="Paste here" placeholder="Or paste here"></textarea>
+      </div>
+    </div>
+    <div>
+      <h3>Turn JavaScript off</h3>
+      <p>Reload with it disabled and the speech still appears. The script on this page types characters, moves things and flips the switch. It never works out an answer. You can <a href="app.js">read all of it</a>. The numbers in the section above are <a href="trace.js">a recording</a>.</p>
+    </div>
+  </div>
+  <table class="files">
+    <caption>The files</caption>
+    <tbody>
+      <tr><th scope="row"><a href="fonts/NeuralWriter.ttf" download>NeuralWriter.ttf</a></th><td>Recites the speech, one letter per ~</td><td>721 KB</td></tr>
+      <tr><th scope="row"><a href="fonts/NeuralDigits.ttf" download>NeuralDigits.ttf</a></th><td>Reads a 5 by 7 drawing</td><td>426 KB</td></tr>
+      <tr><th scope="row"><a href="fonts/Abacus.ttf" download>Abacus.ttf</a></th><td>Adds and sorts</td><td>335 KB</td></tr>
+    </tbody>
+  </table>
+  <h3>Limits</h3>
+  <ul class="limits">
+    <li>I checked it in Chrome 159 and Firefox 162 on Linux. I have not checked Safari.</li>
+    <li>The writer knows one speech. Start it with other words and you get nonsense.</li>
+    <li>It needs about 40 characters before the first ~, all on one line. A wrapped line loses its place.</li>
+    <li>A line with 52 tildes takes about a second to lay out on a desktop computer. Expect longer on a phone.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>The letter shapes are Inter, copyright 2020 The Inter Project Authors, used under the <a href="fonts/Inter-OFL.txt">SIL Open Font License 1.1</a>. The three fonts here are modified versions under the same licence.</p>
+  <p><a href="https://github.com/iarmankhan/fonts-that-compute">Source code on GitHub</a>. You can also <a href="voice/">make a font that underlines your own banned phrases</a>.</p>
+</footer>
+
+<script src="trace.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Fonts that compute</title>
+<style>
+@font-face{font-family:D;src:url(NeuralDigits.ttf)}
+@font-face{font-family:W;src:url(NeuralWriter.ttf)}
+@font-face{font-family:A;src:url(Abacus.ttf)}
+body{margin:28px auto;max-width:1080px;padding:0 16px;font-family:system-ui;background:#fff;color:#111}
+h2{margin:26px 0 4px;font-size:19px}p{margin:0 0 8px;color:#666;font-size:14px}
+textarea,.out{display:block;width:100%;box-sizing:border-box;border:1px solid #ddd;border-radius:10px;padding:12px 14px;letter-spacing:normal;overflow:auto;white-space:pre;resize:none}
+#grid{display:grid;grid-template-columns:repeat(5,26px);gap:3px;margin-bottom:8px}
+#grid button{height:26px;border:1px solid #bbb;border-radius:4px;background:#fff;padding:0}
+#grid button.on{background:#111}
+</style>
+<h2>1. Neural digit reader</h2>
+<p>Click to draw. The script only types # and . for you; the network that reads them is inside the font.</p>
+<div id="grid"></div><div class="out" id="digit" style="font:22px/1.6 D"></div>
+<h2>2. Neural writer</h2>
+<p>Each ~ runs the network once and becomes one letter. It needs about 40 characters before the ~ for its work budget.</p>
+<textarea rows="3" wrap="off" spellcheck="false" style="font:19px/1.7 W">this first part gives the font room to think, i made ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+this first part gives the font room to think, so ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</textarea>
+<h2>3. Sums and sorting</h2>
+<p>Type two numbers and =, or sort: followed by digits.</p>
+<textarea rows="3" wrap="off" spellcheck="false" style="font:26px/1.6 A">347+589=
+999999+999999=
+sort:31415926535</textarea>
+<script>
+const rows = "##### ....# ...#. ..#.. .#... .#... .#...".split(" ");
+const bits = [...rows.join("")].map(c => c === "#");
+const show = () => digit.textContent = bits.map(b => b ? "#" : ".").join("") + "=";
+bits.forEach((on, i) => {
+  const b = document.createElement("button");
+  b.className = on ? "on" : "";
+  b.onclick = () => { bits[i] = !bits[i]; b.className = bits[i] ? "on" : ""; show(); };
+  grid.append(b);
+});
+show();
+</script>

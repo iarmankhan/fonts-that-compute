@@ -1,0 +1,6 @@
+__pycache__/
+/video/
+/experiments/ghostwriter/
+/experiments/neural/*.ttf
+/experiments/neural/demo.png
+/ArmanVoice.ttf

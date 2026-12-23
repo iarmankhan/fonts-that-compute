@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Font: underline the phrases you never write</title>
+<meta name="description" content="Make a font that draws a squiggle under your own list of banned phrases as you type.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 20l7-8 7 8 7-8 7 8' fill='none' stroke='%23e5484d' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inter-regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="intro">
+    <h1>Make a font that marks the phrases you never write</h1>
+    <p>The squiggle is part of the font. Install it, pick it in your editor, and your list goes with you.</p>
+  </header>
+
+  <main class="bench">
+    <section class="sheet" aria-label="Try your font">
+      <textarea id="draft" aria-label="Type here to try your font" aria-describedby="hits" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-gramm="false"></textarea>
+      <p id="hits" class="hits" aria-live="polite"></p>
+    </section>
+
+    <section class="list" aria-labelledby="list-title">
+      <div class="list-head">
+        <h2 id="list-title">Your list</h2>
+        <span id="count" class="quiet"></span>
+      </div>
+
+      <div class="presets" role="group" aria-label="Replace the list with">
+        <span class="quiet">Start from</span>
+        <button type="button" data-preset="arman">Arman’s</button>
+        <button type="button" data-preset="ai-slop">AI slop</button>
+        <button type="button" data-preset="blank">Blank</button>
+      </div>
+
+      <form id="add-form" class="add">
+        <textarea id="add" rows="1" aria-label="Phrases to add" aria-describedby="add-help" placeholder="Add phrases" spellcheck="false" autocapitalize="off"></textarea>
+        <button type="submit">Add</button>
+        <p id="add-help" class="quiet">Paste as many as you like, one per line or separated by commas.</p>
+      </form>
+
+      <p id="notice" class="notice" role="status" hidden><span></span> <button type="button" id="undo" class="link">Undo</button></p>
+
+      <ul id="phrases" class="phrases" tabindex="0" aria-label="Phrases"></ul>
+      <p id="empty" class="empty" hidden>Nothing here yet. Add a phrase you are tired of seeing.</p>
+
+      <div class="list-foot">
+        <button type="button" class="link" id="export">Save list as JSON</button>
+        <button type="button" class="link" id="import">Open a saved list</button>
+        <input type="file" id="import-file" accept=".json,application/json" aria-label="Saved list file" hidden>
+      </div>
+    </section>
+  </main>
+
+  <section class="settings" aria-label="Font settings and download">
+    <div class="field">
+      <label for="name">Font name</label>
+      <input id="name" type="text" maxlength="31" autocomplete="off" spellcheck="false">
+    </div>
+
+    <div class="field">
+      <span id="color-label" class="label">Squiggle</span>
+      <div class="colors" role="group" aria-labelledby="color-label">
+        <button type="button" data-color="#e5484d" aria-label="Red"></button>
+        <button type="button" data-color="#2563eb" aria-label="Blue"></button>
+        <button type="button" data-color="#12855b" aria-label="Green"></button>
+        <button type="button" data-color="#d97706" aria-label="Amber"></button>
+        <input id="color" type="color" aria-label="Any colour">
+      </div>
+    </div>
+
+    <div class="field base">
+      <span class="label">Base font</span>
+      <div class="base-row">
+        <span id="base-name">Inter</span>
+        <button type="button" class="link" id="upload">Use your own .ttf</button>
+        <button type="button" class="link" id="reset-base" hidden>Back to Inter</button>
+        <input type="file" id="base-file" accept=".ttf,font/ttf" aria-label="Base font file" hidden>
+      </div>
+      <p id="base-error" class="error" role="alert" hidden></p>
+    </div>
+
+    <div class="get">
+      <p id="status" class="status" role="status">Loading</p>
+      <button type="button" id="download" class="primary" disabled>Download .ttf</button>
+    </div>
+  </section>
+</div>
+
+<div class="after">
+  <section>
+    <h2>Install it</h2>
+    <dl>
+      <dt>Mac</dt>
+      <dd>Open the .ttf and choose Install.</dd>
+      <dt>Windows</dt>
+      <dd>Right-click the .ttf and choose Install.</dd>
+      <dt>Linux</dt>
+      <dd>Copy it to <code>~/.local/share/fonts</code> and run <code>fc-cache</code>.</dd>
+      <dt>Your own site</dt>
+      <dd>Load it with <code>@font-face</code> and leave <code>letter-spacing</code> at <code>normal</code>.</dd>
+    </dl>
+    <p>Restart your editor, then choose the font by name. When you change your list, remove the old version before you install the new one. Switch back to your usual font before you share the document.</p>
+  </section>
+
+  <section>
+    <h2>Where it falls short</h2>
+    <ul>
+      <li>The app has to support contextual alternates. If they are off, you see plain text and no squiggles. In Word, look for “Use Contextual Alternates” under Font, Advanced.</li>
+      <li>Some apps draw the squiggle in the text colour because they do not read colour fonts.</li>
+      <li>A phrase that breaks across two lines gets part of its squiggle, or none. This page still lists it under the text.</li>
+      <li>Many web apps offer a fixed set of fonts, so an installed font may never show up in their menu.</li>
+      <li>It matches exact spelling, in any case. List “synergy” and “synergies” separately.</li>
+      <li>Your base font loses its own ligatures and alternates.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Privacy and licence</h2>
+    <p>Your text and fonts stay in this browser. The page downloads its font engine from a public CDN and sends nothing about you to it. Your list, font name and colour are remembered on this device.</p>
+    <p>Fonts based on Inter use the <a href="fonts/Inter-OFL.txt">SIL Open Font License</a>, and the licence text is included inside the file. If you bring your own font, check that its licence lets you modify it.</p>
+    <p>Inspired by <a href="https://github.com/context-dot-dev/slopsans">Slop Sans</a>.</p>
+  </section>
+</div>
+</body>
+</html>
