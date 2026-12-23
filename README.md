@@ -31,6 +31,10 @@ Inspired by [Slop Sans](https://github.com/context-dot-dev/slopsans) and [Geist 
 
 `./deploy.sh` publishes the site to Cloudflare.
 
+## How it works
+
+[A font can run code. Here's how.](https://arman.wtf/writing/a-font-can-run-code) walks through the ideas with eight tiny fonts you can type into. They are in `examples/fonts`, and `python examples/build.py` rebuilds them (needs fontTools and uharfbuzz).
+
 ## License
 
 The code is under the [MIT License](LICENSE). The fonts built from Inter are not: they stay under the SIL Open Font License (`web/fonts/Inter-OFL.txt`).
