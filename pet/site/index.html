@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en" data-coat="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Comma, a pet that lives in your text</title>
+<meta name="description" content="A font with a pet in it. It hatches from your first letters and eats what you type.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Comma, a pet that lives in your text">
+<meta property="og:description" content="A font with a pet in it. It hatches from your first letters and reacts to what you type.">
+<meta property="og:url" content="https://fonts.arman.wtf/comma/">
+<meta property="og:image" content="https://fonts.arman.wtf/comma/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words i'm so excited, with a small teal creature with stars in its eyes jumping beside them.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Comma, a pet that lives in your text">
+<meta name="twitter:description" content="A font with a pet in it. It hatches from your first letters and reacts to what you type.">
+<meta name="twitter:image" content="https://fonts.arman.wtf/comma/og.png">
+<link rel="icon" href="data:,">
+<link rel="preload" href="Comma.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Comma; src: url("Comma.woff2") format("woff2"), url("Comma.ttf") format("truetype"); font-display: block; }
+/* Five coats, all in the font. A new line gets the next one. */
+@font-palette-values --coat1 { font-family: Comma; base-palette: 1; }
+@font-palette-values --coat2 { font-family: Comma; base-palette: 2; }
+@font-palette-values --coat3 { font-family: Comma; base-palette: 3; }
+@font-palette-values --coat4 { font-family: Comma; base-palette: 4; }
+
+:root { color-scheme: light; --ink: #2b1630; --edge: clamp(20px, 4vw, 72px); --floor: 58%; --size: 120px; }
+[data-coat="0"] { --sky: #ffdf94; --ground: #f9c55f; --coat: normal; }
+[data-coat="1"] { --sky: #ffd9c7; --ground: #fbb99c; --coat: --coat1; }
+[data-coat="2"] { --sky: #dcf3a6; --ground: #bede78; --coat: --coat2; }
+[data-coat="3"] { --sky: #c4e9ff; --ground: #96d2f5; --coat: --coat3; }
+[data-coat="4"] { --sky: #ffd3e2; --ground: #f7aeca; --coat: --coat4; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0; min-height: 420px; position: relative; overflow: hidden; color: var(--ink); background: var(--sky);
+  font: 400 clamp(17px, 1.35vw, 22px)/1.4 Comma, system-ui, sans-serif; font-synthesis: none;
+  font-feature-settings: "ccmp" 0; /* no pets in the small print */
+  -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; transition: background-color .5s;
+}
+body::before { content: ""; position: absolute; inset: var(--floor) 0 0; background: var(--ground); transition: background-color .5s; }
+h1, p { margin: 0; font: inherit; }
+h1, header button { font-size: 1.35em; line-height: 1.2; }
+a, button { color: inherit; font: inherit; font-feature-settings: inherit; }
+button { padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+.press { position: relative; transition: transform .2s cubic-bezier(.3, 2, .5, 1); }
+.press::after { content: ""; position: absolute; inset: -10px -8px; }
+.press:active { transform: scale(1.06, .86); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; border-radius: 6px; }
+
+header { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; justify-content: space-between; gap: 24px; padding: clamp(18px, 2.4vw, 36px) var(--edge); }
+
+/* The line. The baseline sits just inside the ground, so the letters and the pet stand on it. */
+#line {
+  --tall: 4.4; /* line height: room above for hats, jumps and question marks */
+  position: absolute; left: 0; width: 100%; top: calc(var(--floor) - var(--size) * ((var(--tall) - 1.395) / 2 + 1.075 - .1));
+  height: auto; /* any other height, even by a rounding error, and Chrome cuts off the tall poses */ padding: 0 var(--edge) 0 0; text-indent: var(--edge); border: 0; border-radius: 0; outline: 0; background: none; color: inherit;
+  font: 400 var(--size)/var(--tall) Comma, system-ui, sans-serif; font-synthesis: none; font-feature-settings: normal;
+  letter-spacing: normal; font-palette: var(--coat); caret-color: var(--ink); -webkit-appearance: none; appearance: none;
+}
+#line.end { caret-color: transparent; } /* at the end of the line the pet is the cursor */
+#line::placeholder { color: inherit; opacity: .3; font-feature-settings: "ccmp" 0; }
+body.demo #line::placeholder { opacity: 0; }
+#line::selection { background: #fff9; }
+
+/* Breathing and blinking are variation axes in the font. */
+@media (prefers-reduced-motion: no-preference) {
+  #line { animation: live 5.2s infinite steps(9); }
+}
+@keyframes live {
+  0% { font-variation-settings: "LIFE" 0, "BLNK" 0; }
+  20% { font-variation-settings: "LIFE" 100, "BLNK" 0; }
+  40% { font-variation-settings: "LIFE" 0, "BLNK" 0; }
+  41.5% { font-variation-settings: "LIFE" 0, "BLNK" 100; }
+  43% { font-variation-settings: "LIFE" 0, "BLNK" 0; }
+  60% { font-variation-settings: "LIFE" 100, "BLNK" 0; }
+  80% { font-variation-settings: "LIFE" 0, "BLNK" 0; }
+  81.5% { font-variation-settings: "LIFE" 8, "BLNK" 100; }
+  83% { font-variation-settings: "LIFE" 12, "BLNK" 0; }
+  92% { font-variation-settings: "LIFE" 60, "BLNK" 0; }
+  100% { font-variation-settings: "LIFE" 0, "BLNK" 0; }
+}
+
+#ruler { position: fixed; top: 0; left: 0; visibility: hidden; white-space: pre; font: 400 100px/1 Comma, system-ui, sans-serif; font-feature-settings: normal; pointer-events: none; }
+
+footer { position: absolute; z-index: 1; inset: auto 0 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 18px 40px; padding: clamp(18px, 2.4vw, 36px) var(--edge); }
+#menu { display: flex; flex-wrap: wrap; gap: 14px 1.3em; }
+#menu button { font-size: 1.35em; line-height: 1.2; }
+#menu button:hover, header button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .2em; }
+.files { font-size: .8em; }
+@media (max-width: 640px) {
+  :root { --floor: 50%; }
+  h1, header button { font-size: 1.04em; }
+  #menu { gap: 14px 1.1em; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>A pet that lives in your text</h1>
+  <button class="press" id="replay" type="button" hidden>Replay</button>
+</header>
+<input id="line" type="text" aria-label="Type to your pet" placeholder="type here" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" data-gramm="false">
+<span id="ruler" aria-hidden="true"></span>
+<footer>
+  <div id="menu" aria-label="Things to feed it"></div>
+  <p class="files"><a href="Comma.ttf" download>Get the font</a>, made from <a href="OFL.txt">M PLUS Rounded</a></p>
+</footer>
+<script>
+// This script types the demo, picks the text size and changes the coat. The pet is all in the font.
+const $ = (id) => document.getElementById(id);
+const line = $("line");
+const ruler = $("ruler");
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const COATS = 5;
+const MENU = ["happy", "sad", "angry", "confused", "excited", "scared", "shy", "proud", "bored", "nervous", "not", "pizza", "spicy", "king", "goodnight..."];
+// "|" is a pause long enough to see the face.
+const LINES = [
+  "hello| i love| pizza|...||",
+  "i'm sad||",
+  "i'm not sad||",
+  "i am so angry||",
+  "i am confused||",
+  "this is SO SPICY||",
+  "happy birthday| little king|!!||",
+  "why is broccoli| allowed?||",
+  "extraordinarily| cool||",
+  "i'm shy||",
+  "i'm so excited||",
+  "once there was a tiny egg| and it ate every letter you typed| until it got old and sleepy|...||",
+];
+
+function draw() {
+  if (!line.value) ruler.textContent = line.placeholder;
+  else ruler.textContent = line.value;
+  const style = getComputedStyle(line);
+  const room = line.clientWidth - 2 * parseFloat(style.paddingRight);
+  const phone = innerWidth <= 640;
+  const biggest = Math.min(innerWidth * (phone ? 0.24 : 0.17), innerHeight * 0.25);
+  const smallest = Math.min(biggest, phone ? 60 : 92); // after this the line scrolls and the pet stays in view
+  const size = Math.max(smallest, Math.min(biggest, (room / ruler.offsetWidth) * 98));
+  document.documentElement.style.setProperty("--size", `${Math.floor(size)}px`);
+  if (atEnd()) line.scrollLeft = line.scrollWidth;
+  cursor();
+}
+const atEnd = () => line.selectionStart === line.value.length && line.selectionEnd === line.value.length;
+const cursor = () => line.classList.toggle("end", line.value !== "" && atEnd());
+
+let had = false; // was there a pet a moment ago?
+function put(text) {
+  line.value = text;
+  line.setSelectionRange(text.length, text.length);
+  changed();
+}
+function changed() {
+  const has = line.value !== "";
+  if (had && !has) document.documentElement.dataset.coat = (Number(document.documentElement.dataset.coat) + 1) % COATS;
+  had = has;
+  draw();
+}
+
+/* Typing by itself, until someone else does */
+let turn = null;
+async function type(text, me) {
+  for (const letter of text) {
+    if (turn !== me) return;
+    if (letter === "|") { await wait(620); continue; }
+    put(line.value + letter);
+    await wait(letter === "." ? 330 : letter === "!" ? 230 : 95 + Math.random() * 45);
+  }
+}
+async function demo() {
+  const me = (turn = {});
+  document.body.classList.add("demo");
+  $("replay").hidden = true;
+  put("");
+  document.documentElement.dataset.coat = 0;
+  if (calm.matches) return put("hello");
+  await wait(500);
+  for (let i = 0; turn === me; i++) {
+    await type(LINES[i % LINES.length], me);
+    if (turn !== me) return;
+    await wait(900);
+    while (document.hidden) await wait(300);
+    if (turn !== me) return;
+    put("");
+    await wait(420);
+  }
+}
+function takeOver(keep) {
+  if (!document.body.classList.contains("demo")) return;
+  turn = null;
+  document.body.classList.remove("demo");
+  $("replay").hidden = false;
+  if (!keep) put("");
+}
+
+line.addEventListener("pointerdown", () => takeOver());
+line.addEventListener("beforeinput", () => { takeOver(); turn = null; });
+line.addEventListener("input", changed);
+for (const event of ["select", "keyup", "pointerup", "focus"]) line.addEventListener(event, cursor);
+document.addEventListener("selectionchange", cursor);
+addEventListener("keydown", (event) => {
+  if (document.activeElement !== document.body || event.ctrlKey || event.metaKey || event.altKey || !/^\S$/u.test(event.key)) return;
+  takeOver();
+  line.focus();
+});
+$("replay").addEventListener("click", demo);
+for (const word of MENU) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "press";
+  button.textContent = word;
+  button.addEventListener("click", () => {
+    takeOver();
+    const me = (turn = {});
+    if (calm.matches) return put(line.value + (line.value ? " " : "") + word);
+    if (line.value && !line.value.endsWith(" ")) put(line.value + " ");
+    type(word, me);
+  });
+  $("menu").append(button);
+}
+addEventListener("resize", draw);
+document.fonts.load("20px Comma").then(demo, demo);
+</script>
+</body>
+</html>

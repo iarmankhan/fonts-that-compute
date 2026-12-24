@@ -1,0 +1,33 @@
+# One line per reaction. Whole words only, any case.
+love: love loves loved adore heart hearts cute kiss hug hugs xoxo darling valentine mom mum
+sad: sad sadder sadness cry crying cried sorry lonely alone hurt goodbye bye monday mondays unhappy depressed heartbroken miserable upset guilty disappointed bad awful terrible
+laugh: haha hahah hahaha hahahaha hehe lol lmao rofl funny joke jokes
+drool: pizza cookie cookies cheese burger burgers sushi ramen chocolate taco tacos donut donuts noodles pancake pancakes banana hungry snack snacks dinner lunch yum
+fire: spicy fire hot chili chilli wasabi sriracha jalapeno dragon lava
+cool: cool nice chill sunglasses bruh sunny summer beach
+sick: broccoli kale ew eww gross yuck poop homework taxes sick ill nauseous disgusted disgusting
+hello: hi hello hey hiya yo sup welcome
+bliss: pet pat pats good cuddle thanks sweet cozy calm relaxed grateful thankful
+sleep: sleepy tired goodnight night nap bed zzz exhausted
+crown: king queen prince princess royal crown
+party: party birthday celebrate hooray yay congrats
+flower: flower flowers spring garden rose daisy
+
+# Feelings. These outlast the punctuation after them, and "not" turns them round (OPPOSITE in build.py).
+happy: happy happier happiest happiness glad joy joyful cheerful delighted
+excited: excited exciting excitement hyped hype pumped stoked thrilled ecstatic
+proud: proud prouder pride confident brave won winner
+shy: shy embarrassed embarrassing blush blushing awkward flustered ashamed
+surprised: surprised surprise surprising shocked shocking wow omg whoa woah
+scared: scared scary afraid terrified frightened fear spooky boo creepy horror horrified
+nervous: nervous anxious anxiety worried worry worries stressed stress panic panicking tense overwhelmed yikes
+bored: bored boring boredom meh whatever ugh blah
+confused: confused confusing confusion huh wtf wut wat puzzled baffled lost unsure idk dunno
+angry: angry angrier anger mad madder furious rage raging pissed annoyed annoying hate frustrated frustrating grr grrr livid
+
+# "not" and anything ending in n't turn round the next feeling, with only filler words in between.
+not: not no never aint isnt arent wasnt dont doesnt didnt cant wont
+filler: so very that really too all even feel feeling a at quite super exactly
+# Nothing by themselves, but "not sure" and "not ok" are feelings.
+sure: sure certain
+fine: ok okay fine well alright

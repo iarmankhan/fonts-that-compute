@@ -1,5 +1,6 @@
 __pycache__/
 /video/
+/pet/video/
 /experiments/ghostwriter/
 /experiments/neural/*.ttf
 /experiments/neural/demo.png
@@ -8,3 +9,4 @@ __pycache__/
 /experiments/neural/writer.py
 /experiments/neural/script.txt
 /experiments/neural/index.html
+/pet/review/

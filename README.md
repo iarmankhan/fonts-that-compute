@@ -8,6 +8,7 @@ Fonts that do their work inside OpenType shaping rules, while the browser lays o
 - **Math:** adds, subtracts, multiplies, divides and sorts, using substitution rules.
 - **Voice font maker** ([https://fonts.arman.wtf/voice/](https://fonts.arman.wtf/voice/)): builds a font that underlines the phrases you never want to write. See [VOICE-FONT.md](VOICE-FONT.md).
 - **Comic Words** ([fonts.arman.wtf/comic/](https://fonts.arman.wtf/comic/)): funny words turn comic as you type them. Built by `comic/build.py` from `comic/words.txt`.
+- **Comma** ([fonts.arman.wtf/comma/](https://fonts.arman.wtf/comma/)): a small pet lives at the end of the line, eats what you type and reacts to how you feel. Built by `pet/build.py`.
 
 Timings are in [BENCHMARKS.md](experiments/neural/BENCHMARKS.md).
 
