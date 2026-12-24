@@ -152,8 +152,20 @@ function draw() {
 const atEnd = () => line.selectionStart === line.value.length && line.selectionEnd === line.value.length;
 const cursor = () => line.classList.toggle("end", line.value !== "" && atEnd());
 
+/* Apple's text engine draws every space in this font far too wide, so there we type the font's
+   other space (U+E000) in its place. */
+const apple = /apple/i.test(navigator.vendor) && /Mac|iPhone|iPad/.test(navigator.userAgent);
+const web = (text) => (apple ? text.replaceAll(" ", "\uE000") : text);
+function respace() {
+  if (web(line.value) === line.value) return;
+  const { selectionStart, selectionEnd } = line;
+  line.value = web(line.value);
+  line.setSelectionRange(selectionStart, selectionEnd);
+}
+
 let had = false; // was there a pet a moment ago?
-function put(text) {
+function put(typed) {
+  const text = web(typed);
   line.value = text;
   line.setSelectionRange(text.length, text.length);
   changed();
@@ -203,7 +215,7 @@ function takeOver(keep) {
 
 line.addEventListener("pointerdown", () => takeOver());
 line.addEventListener("beforeinput", () => { takeOver(); turn = null; });
-line.addEventListener("input", changed);
+line.addEventListener("input", () => { respace(); changed(); });
 for (const event of ["select", "keyup", "pointerup", "focus"]) line.addEventListener(event, cursor);
 document.addEventListener("selectionchange", cursor);
 addEventListener("keydown", (event) => {
@@ -221,7 +233,7 @@ for (const word of MENU) {
     takeOver();
     const me = (turn = {});
     if (calm.matches) return put(line.value + (line.value ? " " : "") + word);
-    if (line.value && !line.value.endsWith(" ")) put(line.value + " ");
+    if (line.value && !/[ \uE000]$/.test(line.value)) put(line.value + " ");
     type(word, me);
   });
   $("menu").append(button);

@@ -37,6 +37,7 @@ FAMILY = "Comma"
 SOURCE = HERE / "fonts/MPLUSRounded1c-ExtraBold.ttf"
 LICENSE = HERE / "fonts/MPLUSRounded1c-OFL.txt"
 MASTERS = [(0, 0), (1, 0), (0, 1)]  # default, breathed in, eyes shut
+WEB_SPACE = 0xE000
 FOREGROUND = 0xFFFF  # COLR's "same colour as the text"
 
 # How many letters it has eaten -> how old it is.
@@ -321,6 +322,11 @@ def build():
     for tag in ("GSUB", "DSIG", "vhea", "vmtx", "VORG", "BASE"):
         if tag in font:
             del font[tag]
+    # A second code point for the space. Apple's text engine keeps a space-wide slot for every glyph a space
+    # turns into, so the pages type this one there instead: same glyph, but not a space to the browser.
+    for table in font["cmap"].tables:
+        if table.isUnicode():
+            table.cmap[WEB_SPACE] = table.cmap[0x20]
     cmap = font.getBestCmap()
     characters = sorted(set(cmap.values()))
     words = reactions()
@@ -332,7 +338,7 @@ def build():
     kind_of = dict.fromkeys(characters, "let")
     for code_point, glyph in cmap.items():
         c = chr(code_point)
-        kind_of[glyph] = "space" if c.isspace() else "cap" if c.isupper() else "let"
+        kind_of[glyph] = "space" if c.isspace() or code_point == WEB_SPACE else "cap" if c.isupper() else "let"
     for kind, marks in PUNCTUATION.items():
         kind_of |= {cmap[ord(c)]: kind for c in marks if ord(c) in cmap}
     letters = sorted({g for code_point, g in cmap.items() if chr(code_point).isalnum()})
@@ -425,16 +431,8 @@ def build():
         code.append(f"lookup WEAR{number} {{ {' '.join(f'sub h.{k} by hat.{k}.{number};' for k in creature.HATS)} }} WEAR{number};")
     worn = cls(f"h.{k}" for k in creature.HATS)
     code += ["lookup DRESS useExtension {", *(f"  sub {cls(pets)} {worn}' lookup WEAR{number};" for number, pets in fits.items()), "} DRESS;"]
-    # WebKit (every browser on iOS) gives each glyph that came from a space the full width of a space, the
-    # invisible markers included. So once the pet is drawn, fold the markers back into their space.
-    spaces = [g for g in characters if kind_of[g] == "space"]
-    cleanup = [f"CLEAN{number}" for number in range(len(machines) + 1)]  # one marker per pass: kind, then each machine
-    for name in cleanup:
-        code.append(f"lookup {name} useExtension {{ {' '.join(f'sub {space} {marker} by {space};' for space in spaces for marker in markers)} }} {name};")
-    code.append(f"lookup TIDY useExtension {{ {' '.join(f'sub {pet} h.none by {pet};' for pet in hat_of)} }} TIDY;")
-    cleanup.append("TIDY")  # the "no hat" marker sits behind the pet, which may be on a space
     # ccmp, because it is always on: unlike calt it survives letter-spacing.
-    code.append("feature ccmp { lookup KIND; lookup WORDS; lookup SPLITNOT; lookup RUN_n; lookup SETTLE; lookup SPLIT; lookup RUN_m; lookup RUN_b; lookup RUN_a; lookup RUN_h; lookup SHOW; lookup LAST; lookup DRESS; " + "".join(f"lookup {name}; " for name in cleanup) + "} ccmp;")
+    code.append("feature ccmp { lookup KIND; lookup WORDS; lookup SPLITNOT; lookup RUN_n; lookup SETTLE; lookup SPLIT; lookup RUN_m; lookup RUN_b; lookup RUN_a; lookup RUN_h; lookup SHOW; lookup LAST; lookup DRESS; } ccmp;")
     code.append(f"markClass {cls(f'hat.{k}.{n}' for k in creature.HATS for n in fits)} <anchor 0 0> @HAT;")
     code += ["feature mark {", *(f"  pos base {pet} <anchor {round(a[0])} {round(a[1])}> mark @HAT;" for pet, a in anchors.items()), "} mark;"]
     letters_gpos, letters_gdef = font["GPOS"], font.get("GDEF")
@@ -558,7 +556,6 @@ def check(data, order):
         return buffer
 
     failures, count = [], 0
-    space_names = {chr(c): g for c, g in TTFont(io.BytesIO(data)).getBestCmap().items() if chr(c).isspace()}
     # What people type about themselves, spelled out so it does not depend on the state machines being right.
     phrases = {
         "sad": ["i'm sad", "I\u2019m sad.", "i am so sad...", "i'm not happy", "I'm not very happy", "i don't feel good", "not ok", "i don\u2019t love"],
@@ -592,10 +589,6 @@ def check(data, order):
         theirs = sum(p.x_advance for p in shape(plain_face, text, {"liga": False, "ccmp": False, "palt": False}).glyph_positions)
         if ours != theirs:
             failures.append((text, "width", ours, theirs))
-        # A space must stay one glyph (plus the pet, at the end of a line), or WebKit widens it.
-        extra = [n for n, i in zip(names, buffer.glyph_infos) if text[i.cluster].isspace() and n != space_names[text[i.cluster]] and not n.startswith(("pet.", "hat."))]
-        if extra:
-            failures.append((text, "glyphs left on a space", extra))
 
     lines = ["hello", "hello world", "i love you", "I LOVE YOU", "zzz...", "so... tired.....", "What? No!", "wait, what", "<3", "lovely", "glove", "king of spicy tacos",
              "happy birthday to you", "supercalifragilisticexpialidocious ok then", "a", "ab", "...", " ", "AV To Ty. We", "it's party time king",
@@ -611,6 +604,10 @@ def check(data, order):
     for _ in range(400):
         text = "".join(dice.choice(pool) + dice.choice([" ", " ", "", "."]) for _ in range(dice.randint(1, 14)))
         expect(text)
+    for line in ("i'm not sad", "i am so angry ", "happy birthday little king"):
+        typed, spaced = (shape(face, t) for t in (line.replace(" ", chr(WEB_SPACE)), line))
+        if [i.codepoint for i in typed.glyph_infos] != [i.codepoint for i in spaced.glyph_infos]:
+            failures.append((line, "the web space shapes differently"))
     expect("hello there", {"calt": False, "liga": False, "clig": False})
 
     long = "the pet eats every letter you type " * 6
